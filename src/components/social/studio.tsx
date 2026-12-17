@@ -556,6 +556,11 @@ export function Studio() {
                 },
                 { key: "footnote", label: "Alt bilgi (sağ alt)", type: "text" },
                 {
+                  key: "gameLogo",
+                  label: "Oyun logosu (alt bilgi yerine)",
+                  type: "image",
+                },
+                {
                   key: "backgroundDim",
                   label: "Arka plan karartma",
                   type: "select",

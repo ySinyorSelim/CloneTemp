@@ -40,6 +40,8 @@ export type Brand = Palette & {
   link: string;
   /** Uploaded logo shown in the header instead of the default mark. */
   logo: string;
+  /** Logo of the game shown bottom right instead of the footnote text. */
+  gameLogo: string;
   theme: ThemeId | "custom";
   headingFont: HeadingFont;
   bodyFont: BodyFont;

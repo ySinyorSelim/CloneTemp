@@ -87,7 +87,11 @@ export function CardFrame({ format, brand, tag, children }: CardFrameProps) {
             <span className={brand.link ? "truncate text-fm-muted" : "truncate font-semibold"}>{brand.handle}</span>
           ) : null}
         </div>
-        <span className="shrink-0 text-fm-muted">{brand.footnote}</span>
+        {brand.gameLogo ? (
+          <img src={brand.gameLogo} alt={brand.footnote} className="h-[52px] w-auto max-w-[260px] shrink-0 object-contain" />
+        ) : (
+          <span className="shrink-0 text-fm-muted">{brand.footnote}</span>
+        )}
       </footer>
     </div>
   );

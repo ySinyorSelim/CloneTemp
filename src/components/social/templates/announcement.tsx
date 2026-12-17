@@ -102,6 +102,6 @@ export const announcement = defineTemplate<AnnouncementData>({
     title: "Sıfırdan zirveye",
     body: "3. ligden başlayıp Şampiyonlar Ligi'ne uzanan yeni kariyer serisi başlıyor. Transfer yasağı var, altyapı serbest.",
     image: "",
-    chips: ["Her cuma 20:00", "Football Manager 26", "1. bölüm yayında"],
+    chips: ["Her cuma 20:00", "Football Manager 27", "1. bölüm yayında"],
   },
 });

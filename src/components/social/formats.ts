@@ -27,9 +27,10 @@ export const THEMES: Theme[] = [
 export const DEFAULT_BRAND: Brand = {
   name: "Sinyor Selim",
   handle: "",
-  footnote: "Football Manager 26",
+  footnote: "Football Manager 27",
   link: "youtube.com/sinyorselim",
   logo: "",
+  gameLogo: "",
   theme: "night",
   ...THEMES[0].palette,
   headingFont: "archivo",

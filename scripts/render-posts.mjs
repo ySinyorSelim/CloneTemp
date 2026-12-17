@@ -57,6 +57,9 @@ if (files.length === 0) {
   process.exit(1);
 }
 
+// Branding shared by every rendered post, e.g. { "gameLogo": "/brand/fm27-logo.png" }.
+const sharedBrand = await readFile(path.join(root, "content", "brand.json"), "utf8").then(JSON.parse, () => ({}));
+
 const baseUrl = givenUrl ?? `http://localhost:${PORT}`;
 const server = givenUrl
   ? null
@@ -69,6 +72,7 @@ try {
   for (const file of files) {
     const slug = file.replace(/\.json$/, "");
     const post = JSON.parse(await readFile(path.join(postsDir, file), "utf8"));
+    post.brand = { ...sharedBrand, ...post.brand };
     const context = await browser.newContext({ viewport: { width: 1800, height: 1200 }, deviceScaleFactor: 1 });
     await context.addInitScript((value) => window.localStorage.setItem("fm-render-post", value), JSON.stringify(post));
     const page = await context.newPage();
