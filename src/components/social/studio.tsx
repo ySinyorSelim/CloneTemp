@@ -17,6 +17,7 @@ import { EditContext } from "./edit-context";
 import type { ImageEditor } from "./edit-context";
 import {
   BODY_FONTS,
+  DEFAULT_BRAND,
   FORMATS,
   HEADING_FONTS,
   THEMES,
@@ -50,19 +51,7 @@ const DEFAULT_STATE: StudioState = {
   formatId: "ig-portrait",
   showAll: false,
   exportIds: ["ig-portrait", "x-landscape"],
-  brand: {
-    name: "Sinyor Selim",
-    handle: "@sinyorselim",
-    footnote: "Football Manager 26",
-    link: "youtube.com/sinyorselim",
-    logo: "",
-    theme: "night",
-    ...THEMES[0].palette,
-    headingFont: "archivo",
-    bodyFont: "geist",
-    background: "",
-    backgroundDim: "medium",
-  },
+  brand: DEFAULT_BRAND,
   data: {},
 };
 

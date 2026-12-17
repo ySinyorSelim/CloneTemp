@@ -1,4 +1,4 @@
-import type { BodyFont, Format, FormatId, HeadingFont, Theme } from "./types";
+import type { BodyFont, Brand, Format, FormatId, HeadingFont, Theme } from "./types";
 
 export const FORMATS: Format[] = [
   { id: "ig-portrait", platform: "Instagram", label: "Gönderi", ratio: "4:5", width: 1080, height: 1350, layout: "portrait" },
@@ -22,6 +22,21 @@ export const THEMES: Theme[] = [
   { id: "ice", label: "Buz", swatchClass: "bg-[#06131a] text-[#45d9f7]", palette: { colorBg: "#06131a", colorSurface: "#0e1f29", colorText: "#eef8fb", colorAccent: "#45d9f7" } },
   { id: "paper", label: "Açık", swatchClass: "bg-[#f3f1ea] text-[#17804f]", palette: { colorBg: "#f3f1ea", colorSurface: "#ffffff", colorText: "#14181c", colorAccent: "#17804f" } },
 ];
+
+/** Channel branding every card starts from; the studio and the batch renderer share it. */
+export const DEFAULT_BRAND: Brand = {
+  name: "Sinyor Selim",
+  handle: "@sinyorselim",
+  footnote: "Football Manager 26",
+  link: "youtube.com/sinyorselim",
+  logo: "",
+  theme: "night",
+  ...THEMES[0].palette,
+  headingFont: "archivo",
+  bodyFont: "geist",
+  background: "",
+  backgroundDim: "medium",
+};
 
 export function getFormat(id: FormatId): Format {
   return FORMATS.find((f) => f.id === id) ?? FORMATS[0];
