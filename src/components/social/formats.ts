@@ -26,7 +26,7 @@ export const THEMES: Theme[] = [
 /** Channel branding every card starts from; the studio and the batch renderer share it. */
 export const DEFAULT_BRAND: Brand = {
   name: "Sinyor Selim",
-  handle: "@sinyorselim",
+  handle: "",
   footnote: "Football Manager 26",
   link: "youtube.com/sinyorselim",
   logo: "",

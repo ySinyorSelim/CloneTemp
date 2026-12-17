@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-22",
+  "template": "announcement",
+  "formats": ["ig-portrait", "x-landscape"],
+  "caption": {
+    "instagram": "FM'de takıldığın bir yer mi var? 🎯\n\nTaktik, transfer, antrenman, altyapı… Sorunu yorumlara yaz, en çok sorulanları videoda tek tek cevaplıyorum.\n\n#footballmanager #fm26 #footballmanager26 #fmtürkiye",
+    "x": "FM'de takıldığın bir yer mi var? 🎯\n\nTaktik, transfer, antrenman, altyapı… Sorunu yaz, en çok sorulanları videoda cevaplıyorum.\n\n#FM26 #FootballManager"
+  },
+  "data": {
+    "tag": "Duyuru",
+    "kicker": "Soru cevap",
+    "title": "Sorularınızı bekliyorum",
+    "body": "FM'de takıldığın her şeyi yorumlara yaz. En çok sorulanları kanalda tek tek cevaplıyorum.",
+    "image": "",
+    "chips": ["Taktik", "Transfer", "Antrenman", "Altyapı"]
+  }
+}

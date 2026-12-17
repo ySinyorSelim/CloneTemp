@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-20",
+  "template": "nations-lineup",
+  "formats": ["ig-portrait", "x-landscape"],
+  "caption": {
+    "instagram": "Kural basit: her ülkeden yalnızca bir oyuncu. 🌍\n\n11 ülke, 11 yıldız. Bu kadroyu FM'de kursan kimse durduramaz.\n\nSen kimi çıkarır, yerine kimi koyardın? Yorumlara yaz.\n\n#footballmanager #fm26 #footballmanager26 #fmtürkiye #ilk11",
+    "x": "Kural basit: her ülkeden yalnızca bir oyuncu. 🌍\n\n11 ülke, 11 yıldız.\n\nSen kimi çıkarır, yerine kimi koyardın?\n\n#FM26 #FootballManager"
+  },
+  "data": {
+    "tag": "Dünya Karması",
+    "title": "11 ülke, 11 yıldız",
+    "subtitle": "Kural: her ülkeden yalnızca bir oyuncu",
+    "teamNation": "",
+    "formation": "4-3-3",
+    "markerStyle": "flag",
+    "coachLabel": "Ülke sayısı",
+    "coach": "11",
+    "players": [
+      { "number": "1", "name": "Donnarumma", "nation": "it", "rating": "", "photo": "" },
+      { "number": "3", "name": "Davies", "nation": "ca", "rating": "", "photo": "" },
+      { "number": "4", "name": "Rúben Dias", "nation": "pt", "rating": "", "photo": "" },
+      { "number": "5", "name": "Saliba", "nation": "fr", "rating": "", "photo": "" },
+      { "number": "2", "name": "Hakimi", "nation": "ma", "rating": "", "photo": "" },
+      { "number": "10", "name": "Bellingham", "nation": "gb-eng", "rating": "", "photo": "" },
+      { "number": "6", "name": "Rodri", "nation": "es", "rating": "", "photo": "" },
+      { "number": "8", "name": "Valverde", "nation": "uy", "rating": "", "photo": "" },
+      { "number": "11", "name": "Vinícius", "nation": "br", "rating": "", "photo": "" },
+      { "number": "9", "name": "Haaland", "nation": "no", "rating": "", "photo": "" },
+      { "number": "7", "name": "Salah", "nation": "eg", "rating": "", "photo": "" }
+    ],
+    "benchLabel": "Yedekler",
+    "bench": ["Arda Güler (Türkiye)", "Musiala (Almanya)", "Messi (Arjantin)", "De Bruyne (Belçika)", "Van Dijk (Hollanda)"]
+  }
+}

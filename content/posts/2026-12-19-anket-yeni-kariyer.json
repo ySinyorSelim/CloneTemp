@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-19",
+  "template": "poll",
+  "formats": ["ig-portrait", "x-landscape"],
+  "caption": {
+    "instagram": "Yeni kariyer için karar sizde. 🗳️\n\nDört seçenek, dört ayrı hikâye. En çok oyu alan kulüple sıfırdan başlıyoruz.\n\nCevabını yorumlara yaz, nedenini de ekle.\n\n#footballmanager #fm26 #footballmanager26 #fmtürkiye #fmkariyer",
+    "x": "Yeni kariyer için karar sizde. 🗳️\n\nDört seçenek, dört ayrı hikâye. En çok oyu alanla sıfırdan başlıyoruz.\n\nHangisi?\n\n#FM26 #FootballManager"
+  },
+  "data": {
+    "tag": "Anket",
+    "question": "Yeni kariyer nerede başlasın?",
+    "intro": "En çok oy alan kulüple sıfırdan başlıyoruz. Seçimini yap, nedenini yaz.",
+    "options": [
+      { "label": "Altınordu", "nation": "tr", "detail": "Sadece altyapı oyuncularıyla" },
+      { "label": "Athletic Bilbao", "nation": "es", "detail": "Sadece Basklı oyuncularla" },
+      { "label": "Parma", "nation": "it", "detail": "90'ların ruhunu geri getir" },
+      { "label": "Hamburg", "nation": "de", "detail": "Eski devi zirveye taşı" }
+    ],
+    "cta": "Cevabını yorumlara yaz"
+  }
+}

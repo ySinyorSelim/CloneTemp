@@ -33,7 +33,7 @@ const DEFAULT_FORMATS = ["ig-portrait", "x-landscape"];
 const args = process.argv.slice(2);
 const urlFlag = args.indexOf("--url");
 const givenUrl = urlFlag >= 0 ? args[urlFlag + 1] : undefined;
-const filters = args.filter((a, i) => !a.startsWith("--") && i !== urlFlag + 1);
+const filters = args.filter((a, i) => !a.startsWith("--") && (urlFlag < 0 || i !== urlFlag + 1));
 
 async function waitForServer(url) {
   for (let attempt = 0; attempt < 120; attempt += 1) {
