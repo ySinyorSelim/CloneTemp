@@ -1,0 +1,31 @@
+# Daily posts
+
+Posts for the Sinyor Selim channel are written here, rendered to PNG and scheduled through Buffer.
+
+## Files
+
+- `posts/<date>-<slug>.json` — one post: `template` (a template id from `src/components/social/templates`), `formats`, `caption.instagram`, `caption.x` and the template `data`.
+- `brand.json` — branding merged into every rendered post (the game logo).
+- `schedule.json` — what has been scheduled, at which slot, with the Buffer post ids. Also holds the slot rotation and the results of the time-of-day experiment.
+- `out/` — rendered images (not committed). Produce them with `node scripts/render-posts.mjs [name filter]`.
+
+## Content rules
+
+- Evergreen and edition-neutral: no "FM27", no edition-specific features. Hashtags stay generic.
+- Never invent in-game numbers (attributes, ratings, prices, league tables). Player, staff and save-based cards need data from the channel owner; without it, stick to tips, polls, themed XIs, lists and announcements.
+- Real-world facts (nationality, club) must be ones that are certain. Rankings and difficulty ratings are opinion and should read as such.
+- Do not promise videos, dates or series on the owner's behalf beyond what they already approved.
+- Turkish, informal "sen", one or two emoji, a question that invites comments. X caption under 280 characters.
+- Weekly rhythm, varied so the same template never runs two days in a row: tip, poll, themed XI, list, tip, tactic or list, announcement or poll.
+- Look at every rendered image before uploading: no clipped or overflowing text, flags and logo present.
+
+## Scheduling
+
+- Buffer organisation `6b238e987e5fb6538f203f2f`; Instagram channel `6b238f08b77058c040f6a54d` (portrait image, type `post`), X channel `6b238f42b77058c040f6a713` (landscape image).
+- One post per day on both channels, `customScheduled`, Europe/Istanbul (+03:00).
+- Keep today plus the next three days scheduled, never more: the free plan holds 10 scheduled posts.
+- Upload images with `upload_asset` (file name + size), then `curl -X PUT --data-binary` to the returned URL.
+
+## Finding the best time
+
+Each day takes the next slot in the rotation in `schedule.json` (12:30, 18:00, 20:00, 22:00). Four slots against a seven-day week means every slot meets every weekday over four weeks. Every Monday, read the metrics of sent posts, record them per slot in `schedule.json`, and after four full weeks drop to the two best slots and tell the owner what was found.

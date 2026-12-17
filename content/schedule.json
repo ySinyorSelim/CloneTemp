@@ -1,0 +1,10 @@
+{
+  "timezone": "Europe/Istanbul",
+  "slots": ["20:00", "12:30", "18:00", "22:00"],
+  "experiment": { "started": "2026-12-18", "review": "every Monday", "decideAfter": "2027-01-15", "results": [] },
+  "posts": [
+    { "date": "2026-12-18", "post": "2026-12-18-ipucu-genc-gelisim", "slot": "20:00", "instagram": "6b2391d17f34d5a51fe3baf4", "x": "6b2391d5f2e4ce8c6e6b5d70" },
+    { "date": "2026-12-19", "post": "2026-12-19-anket-yeni-kariyer", "slot": "12:30", "instagram": "6b2391dcdf101201b0e050d0", "x": "6b2391dedf101201b0e050db" },
+    { "date": "2026-12-20", "post": "2026-12-20-dunya-karmasi", "slot": "18:00", "instagram": "6b2391e07f34d5a51fe3c7f0", "x": "6b2391e3f2e4ce8c6e6b66e6" }
+  ]
+}
