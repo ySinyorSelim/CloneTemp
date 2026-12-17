@@ -28,4 +28,4 @@ Posts for the Sinyor Selim channel are written here, rendered to PNG and schedul
 
 ## Finding the best time
 
-Each day takes the next slot in the rotation in `schedule.json` (12:30, 18:00, 20:00, 22:00). Four slots against a seven-day week means every slot meets every weekday over four weeks. Every Monday, read the metrics of sent posts, record them per slot in `schedule.json`, and after four full weeks drop to the two best slots and tell the owner what was found.
+Each day takes the next slot in the rotation in `schedule.json` (12:30, 17:00, 18:00, 20:00). Four slots against a seven-day week means every slot meets every weekday over four weeks. Every Monday, read the metrics of sent posts, record them per slot in `schedule.json`, and after four full weeks drop to the two best slots and tell the owner what was found.
