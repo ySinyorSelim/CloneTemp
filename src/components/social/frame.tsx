@@ -88,7 +88,7 @@ export function CardFrame({ format, brand, tag, children }: CardFrameProps) {
           ) : null}
         </div>
         {brand.gameLogo ? (
-          <img src={brand.gameLogo} alt={brand.footnote} className="h-[52px] w-auto max-w-[260px] shrink-0 object-contain" />
+          <img src={brand.gameLogo} alt={brand.footnote} className="h-[46px] w-auto max-w-[260px] shrink-0 object-contain" />
         ) : (
           <span className="shrink-0 text-fm-muted">{brand.footnote}</span>
         )}
