@@ -17,6 +17,7 @@ Posts for the Sinyor Selim channel are written here, rendered to PNG and schedul
 - Never promise anything on the owner's behalf (videos, series, dates, "the winner gets played"). Polls and questions only ask for opinions; the owner answers comments personally.
 - Turkish, informal "sen", one or two emoji, a question that invites comments. X caption under 280 characters.
 - Weekly rhythm, varied so the same template never runs two days in a row: tip, poll, themed XI, list, tip, tactic or list, announcement or poll.
+- Wednesday is player day. The owner sends FM profile screenshots for the week; each becomes a dated `player-review` (or `staff-recommendation`) post file for the next free Wednesday, with every number read from the screenshot and nothing added (leave rating and stars empty unless given). If no player post exists for a Wednesday, publish an ordinary post instead and do not invent one.
 - Look at every rendered image before uploading: no clipped or overflowing text, flags and logo present.
 
 ## Scheduling
