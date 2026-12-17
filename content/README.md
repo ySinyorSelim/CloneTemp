@@ -14,7 +14,7 @@ Posts for the Sinyor Selim channel are written here, rendered to PNG and schedul
 - Evergreen and edition-neutral: no "FM27", no edition-specific features. Hashtags stay generic.
 - Never invent in-game numbers (attributes, ratings, prices, league tables). Player, staff and save-based cards need data from the channel owner; without it, stick to tips, polls, themed XIs, lists and announcements.
 - Real-world facts (nationality, club) must be ones that are certain. Rankings and difficulty ratings are opinion and should read as such.
-- Do not promise videos, dates or series on the owner's behalf beyond what they already approved.
+- Never promise anything on the owner's behalf (videos, series, dates, "the winner gets played"). Polls and questions only ask for opinions; the owner answers comments personally.
 - Turkish, informal "sen", one or two emoji, a question that invites comments. X caption under 280 characters.
 - Weekly rhythm, varied so the same template never runs two days in a row: tip, poll, themed XI, list, tip, tactic or list, announcement or poll.
 - Look at every rendered image before uploading: no clipped or overflowing text, flags and logo present.

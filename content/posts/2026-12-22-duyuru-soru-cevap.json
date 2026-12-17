@@ -1,17 +1,25 @@
 {
   "date": "2026-12-22",
   "template": "announcement",
-  "formats": ["ig-portrait", "x-landscape"],
+  "formats": [
+    "ig-portrait",
+    "x-landscape"
+  ],
   "caption": {
-    "instagram": "FM'de takıldığın bir yer mi var? 🎯\n\nTaktik, transfer, antrenman, altyapı… Sorunu yorumlara yaz, en çok sorulanları videoda tek tek cevaplıyorum.\n\n#footballmanager #fm #fmtürkiye",
-    "x": "FM'de takıldığın bir yer mi var? 🎯\n\nTaktik, transfer, antrenman, altyapı… Sorunu yaz, en çok sorulanları videoda cevaplıyorum.\n\n#FM #FootballManager"
+    "instagram": "FM'de takıldığın bir yer mi var? 🎯\n\nTaktik, transfer, antrenman, altyapı… Sorunu yorumlara yaz, cevaplıyorum.\n\n#footballmanager #fm #fmtürkiye",
+    "x": "FM'de takıldığın bir yer mi var? 🎯\n\nTaktik, transfer, antrenman, altyapı… Sorunu yaz, cevaplıyorum.\n\n#FM #FootballManager"
   },
   "data": {
     "tag": "Duyuru",
     "kicker": "Soru cevap",
     "title": "Sorularınızı bekliyorum",
-    "body": "FM'de takıldığın her şeyi yorumlara yaz. En çok sorulanları kanalda tek tek cevaplıyorum.",
+    "body": "FM'de takıldığın her şeyi yorumlara yaz. Taktikten transfere, aklına ne geliyorsa sor.",
     "image": "",
-    "chips": ["Taktik", "Transfer", "Antrenman", "Altyapı"]
+    "chips": [
+      "Taktik",
+      "Transfer",
+      "Antrenman",
+      "Altyapı"
+    ]
   }
 }
