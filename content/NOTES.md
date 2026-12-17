@@ -1,0 +1,31 @@
+# Proje notları — Sinyor Selim sosyal medya
+
+Bu dosya, uzun sohbetin özetidir. Yeni bir oturum ya da temizlenmiş bir sohbet buradan devam eder.
+Günlük paylaşımın teknik kuralları `content/README.md` içindedir; bu dosya kararları ve tercihleri tutar.
+
+## Kanal
+- Ad: **Sinyor Selim**. Kartların altında yalnızca `youtube.com/sinyorselim` yazar (kullanıcı adı yok, her platformda aynı kart).
+- Instagram: `sinyorselim` (işletme hesabı). X: `yselimatalay`. İkisi de Buffer'a bağlı ("My organization").
+- Sağ altta Football Manager logosu (`public/brand/football-manager-logo.png`, beyaz; yalnız koyu temalarda görünür).
+- Sürüm numarası yok: FM27 yazılmaz, içerikler sürümden bağımsız. Etiketler genel: `#footballmanager #fm #fmtürkiye`.
+
+## Ne kuruldu
+- `/studio`: 23 şablonlu paylaşım stüdyosu (Instagram dikey/kare/hikâye + X yatay). PR #1, `master`'a birleştirilmeyi bekliyor.
+- `scripts/render-posts.mjs`: `content/posts/*.json` dosyalarını PNG'ye çevirir (`/render` sayfası üzerinden).
+- Buffer bağlantısı + `clonetemp` bulut ortamı (görsel yükleme için `uploads.buffer.com` izni).
+- Günlük zamanlanmış görev "Sinyor Selim günlük paylaşım": her gün 09:10 (İstanbul), bu oturumda çalışır; bugün + 3 gün dolu tutar.
+
+## Sahibin kararları
+- Paylaşımlar Buffer üzerinden **otomatik** planlanır ve yayınlanır; onay beklenmez.
+- **Söz verilmez**: "en çok oy alanla başlıyoruz", "videoda cevaplıyorum" gibi ifadeler yok. Sorulara sahibi kendisi cevap verir.
+- Geç saat istemiyor: 22:00 kaldırıldı. Denenen saatler 12:30, 17:00, 18:00, 20:00.
+- **Saat testi bir hafta**: 17–23 Aralık; 24 Aralık sabahı sonuç çıkarılıp en iyi saate geçilir ve sahibine yazılır.
+- **Oyuncu günü çarşamba**: sahibi haftalık oyuncuların FM profil ekranlarını + yüz paketinden yüzleri gönderir. Sayılar ekrandan okunur, hiçbir şey uydurulmaz; puan/yıldız verilmediyse boş kalır (şablon gizler). Oyuncu yoksa o gün normal içerik.
+- Test kartları (Mbappé, Xabi Alonso) planlanmadı; beğenildi. Değer kutularındaki kesilme düzeltildi.
+
+## İçerik tonu
+- Türkçe, "sen" dili, bir iki emoji, sonunda yorum isteyen bir soru. X metni 280 karakter altı.
+- Uygun türler: ipucu, anket, ülke/tema ilk 11'leri, listeler, duyuru. Gerçek futbolcu kullanılabilir (örn. dünya karması); kesin olmayan bilgi yazılmaz, sıralamalar görüş olarak sunulur.
+
+## Yayınlananlar / planlananlar
+Güncel liste `content/schedule.json` içinde (Buffer gönderi kimlikleriyle).

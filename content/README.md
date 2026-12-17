@@ -29,4 +29,4 @@ Posts for the Sinyor Selim channel are written here, rendered to PNG and schedul
 
 ## Finding the best time
 
-Each day takes the next slot in the rotation in `schedule.json` (12:30, 17:00, 18:00, 20:00). Four slots against a seven-day week means every slot meets every weekday over four weeks. Every Monday, read the metrics of sent posts, record them per slot in `schedule.json`, and after four full weeks drop to the two best slots and tell the owner what was found.
+Each day takes the next slot in the rotation in `schedule.json` (12:30, 17:00, 18:00, 20:00). The owner wants a one-week test: on the 2026-12-24 morning run, read the metrics of every post sent 17–23 December, record them per slot under `experiment.results`, pick the best slot (two if they are close), use it from then on, and tell the owner in a short Turkish message what was found. After that, keep a lighter monthly check.
