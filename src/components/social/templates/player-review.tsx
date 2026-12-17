@@ -202,8 +202,8 @@ function PlayerReviewCard({
             </div>
             {identity}
             <Panel className="grid grid-cols-3 gap-y-4 px-5 py-4">
-              {facts.map((fact) => (
-                <div key={fact.label} className="min-w-0">
+              {facts.map((fact, i) => (
+                <div key={fact.label} className={cn("min-w-0", i === facts.length - 1 && "col-span-2")}>
                   <Label className="text-[14px]">{fact.label}</Label>
                   <p className="flex items-center gap-2 truncate text-[23px] font-semibold">
                     <Flag code={fact.flag} className="h-[0.75em]" />
@@ -249,9 +249,9 @@ function PlayerReviewCard({
           </div>
         </div>
 
-        <Panel className="grid grid-cols-5 divide-x divide-fm-line py-3.5">
+        <Panel className="flex divide-x divide-fm-line py-3.5">
           {facts.map((fact) => (
-            <div key={fact.label} className="min-w-0 px-5">
+            <div key={fact.label} className="min-w-0 flex-auto px-5">
               <Label className="text-[15px]">{fact.label}</Label>
               <p className="mt-1 flex items-center gap-2.5 truncate text-[27px] font-semibold">
                 <Flag code={fact.flag} className="h-[0.75em]" />

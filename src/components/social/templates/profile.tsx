@@ -84,7 +84,7 @@ function ProfileCard({ data, format, brand }: TemplateProps<ProfileData>) {
     data.facts.length > 0 ? (
       <Panel className="flex divide-x divide-fm-line py-3.5">
         {data.facts.slice(0, 5).map((fact, i) => (
-          <div key={i} className="min-w-0 flex-1 px-5">
+          <div key={i} className="min-w-0 flex-auto px-5">
             <Label className="block truncate text-[15px]">{fact.label}</Label>
             <p className="mt-1 truncate text-[26px] font-semibold">
               <StarValue value={fact.value} />
