@@ -50,3 +50,6 @@ temp/
 
 # Rendered post images
 content/out/
+
+# Local test posts (may embed screenshots)
+content/posts/test-*.json

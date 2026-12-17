@@ -104,6 +104,7 @@ function BulletList({
 }
 
 function RatingBadge({ rating }: { rating: string }) {
+  if (!rating) return null;
   return (
     <div className="flex shrink-0 flex-col items-center rounded-[24px] bg-fm-accent px-5 pt-4 pb-3 text-fm-on-accent">
       <span className="fm-display text-[52px] tracking-normal tabular-nums">
@@ -115,6 +116,7 @@ function RatingBadge({ rating }: { rating: string }) {
 }
 
 function StarRow({ label, value }: { label: string; value: number }) {
+  if (!(value > 0)) return null;
   return (
     <div>
       <Label>{label}</Label>
