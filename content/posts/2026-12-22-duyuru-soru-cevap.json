@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-22",
+  "template": "announcement",
+  "formats": [
+    "ig-portrait",
+    "x-landscape"
+  ],
+  "caption": {
+    "instagram": "FM'de takıldığın bir yer mi var? 🎯\n\nTaktik, transfer, antrenman, altyapı… Seni en çok zorlayan ne? Yorumlara yaz, aynı yerde takılan tek kişi olmadığını göreceksin.\n\n#footballmanager #fm #fmtürkiye",
+    "x": "FM'de takıldığın bir yer mi var? 🎯\n\nTaktik, transfer, antrenman, altyapı… Seni en çok zorlayan ne?\n\n#FM #FootballManager"
+  },
+  "data": {
+    "tag": "Soru",
+    "kicker": "Senin sıran",
+    "title": "Seni ne zorluyor?",
+    "body": "Taktikten transfere, FM'de seni en çok zorlayan şey ne? Yorumlara yaz.",
+    "image": "",
+    "chips": [
+      "Taktik",
+      "Transfer",
+      "Antrenman",
+      "Altyapı"
+    ]
+  }
+}
