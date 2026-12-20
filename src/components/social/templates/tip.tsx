@@ -11,7 +11,7 @@ type TipData = {
   steps: string[];
 };
 
-const STEP_COUNT: Record<Layout, number> = { portrait: 5, square: 4, story: 6, wide: 4 };
+const STEP_COUNT: Record<Layout, number> = { portrait: 5, square: 4, story: 6, wide: 5 };
 
 function TipCard({ data, format, brand }: TemplateProps<TipData>) {
   const layout = format.layout;
