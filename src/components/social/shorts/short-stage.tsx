@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { DEFAULT_BRAND } from "../formats";
 import type { Brand } from "../types";
-import { ListShort, listShortDuration, type ListShortData } from "./list-short";
+import { ListShort, listShortDuration, listShortTimeline, type ListShortData } from "./list-short";
 
 /** Where `scripts/render-short.mjs` puts the short before the page loads. */
 const STORAGE_KEY = "fm-render-short";
@@ -55,6 +55,7 @@ export function ShortStage() {
     <div
       data-render-ready={ready ? "" : undefined}
       data-short-duration={listShortDuration(short.data)}
+      data-short-timeline={JSON.stringify(listShortTimeline(short.data))}
       className="inline-block bg-black"
     >
       <div data-short-frame={time} className="w-fit">

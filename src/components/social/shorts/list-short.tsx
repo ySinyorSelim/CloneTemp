@@ -26,6 +26,11 @@ export function listShortDuration(data: ListShortData): number {
   return HOOK + data.items.length * SLOT + OUTRO;
 }
 
+/** Section lengths in seconds, so the soundtrack can put a downbeat on every item change. */
+export function listShortTimeline(data: ListShortData) {
+  return { hook: HOOK / 1000, slot: SLOT / 1000, count: data.items.length, outro: OUTRO / 1000 };
+}
+
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const progress = (t: number, start: number, length: number) => clamp((t - start) / length);
 const easeOut = (v: number) => 1 - (1 - v) ** 3;

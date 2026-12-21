@@ -7,10 +7,12 @@
  *
  * The post's `short` object holds the video text (order, outroTitle, outroCta);
  * title, subtitle, tag and items come from the post's `data`.
- * Each frame is drawn by the /short page and piped into ffmpeg.
- * Output: content/out/<post>/<post>-short-1080x1920.mp4 (30 fps, H.264, silent AAC track).
+ * Each frame is drawn by the /short page and piped into ffmpeg, with a soundtrack from
+ * scripts/short-music.py whose downbeats land on every item change (`short.seed` picks
+ * key and chords; it defaults to the day of the month). Loudness is normalised to -14 LUFS.
+ * Output: content/out/<post>/<post>-short-1080x1920.mp4 (30 fps, H.264, AAC).
  */
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { mkdir, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -42,14 +44,15 @@ async function waitForServer(url) {
   throw new Error(`Sunucu ${url} adresinde açılmadı.`);
 }
 
-function encoder(target) {
+function encoder(target, music) {
   const ffmpeg = spawn(
     "ffmpeg",
     [
       "-y", "-loglevel", "error",
       "-f", "image2pipe", "-framerate", String(FPS), "-i", "-",
-      "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+      "-i", music,
       "-map", "0:v", "-map", "1:a", "-shortest",
+      "-af", "loudnorm=I=-14:TP=-2:LRA=11", "-ar", "48000",
       "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
       "-c:a", "aac", "-b:a", "128k",
       "-movflags", "+faststart",
@@ -110,7 +113,17 @@ try {
     const frames = Math.ceil((duration / 1000) * FPS);
     await mkdir(path.join(outDir, slug), { recursive: true });
     const target = path.join(outDir, slug, `${slug}-short-1080x1920.mp4`);
-    const { stdin, done } = encoder(target);
+
+    const timeline = JSON.parse(await page.getAttribute("[data-short-timeline]", "data-short-timeline"));
+    const seed = post.short.seed ?? Number(/^\d{4}-\d{2}-(\d{2})/.exec(slug)?.[1] ?? 0);
+    const music = path.join(outDir, slug, `${slug}-short-music.wav`);
+    execFileSync("python3", [
+      "-I", path.join(root, "scripts", "short-music.py"),
+      "--hook", String(timeline.hook), "--slot", String(timeline.slot),
+      "--count", String(timeline.count), "--outro", String(timeline.outro),
+      "--seed", String(seed), music,
+    ]);
+    const { stdin, done } = encoder(target, music);
     const frame = page.locator("[data-short-frame]");
 
     for (let i = 0; i < frames; i += 1) {
