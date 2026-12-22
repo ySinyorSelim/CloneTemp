@@ -75,7 +75,10 @@
   },
   "short": {
     "order": "ascending",
-    "outroTitle": "Sen hangisini denedin?",
-    "outroCta": "Yorumlara yaz 👇"
+    "teaser": "Sona doğru zorlaşıyor 👀",
+    "pickPrompt": "Denediğin meydan okumanın numarasını aklında tut",
+    "outroTitle": "Sıralamaya katılıyor musun?",
+    "outroLine": "Hangisi yanlış yerde? Yoksa listede olmayan bir meydan okuma mı var?",
+    "outroCta": "1–8 arası numara yaz 👇"
   }
 }

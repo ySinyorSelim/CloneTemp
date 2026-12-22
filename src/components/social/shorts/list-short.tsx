@@ -13,14 +13,20 @@ export type ListShortData = {
   items: ShortItem[];
   /** "ascending" shows 1 → N (build-up lists), "countdown" shows N → 1 (rankings). */
   order?: "ascending" | "countdown";
+  /** Curiosity line under the hook title, e.g. "Sona doğru zorlaşıyor 👀". */
+  teaser?: string;
+  /** Shown under the list while it plays, asking the viewer to pick one. */
+  pickPrompt?: string;
   outroTitle: string;
+  /** Second line of the question, the part that starts the argument. */
+  outroLine?: string;
   outroCta: string;
 };
 
 /** Timeline, in milliseconds. */
 const HOOK = 2400;
 const SLOT = 2000;
-const OUTRO = 3400;
+const OUTRO = 4000;
 
 export function listShortDuration(data: ListShortData): number {
   return HOOK + data.items.length * SLOT + OUTRO;
@@ -58,12 +64,15 @@ export function ListShort({ data, brand, t }: { data: ListShortData; brand: Bran
   // Hook: big title in, then out.
   const hookIn = easeOut(progress(t, 150, 650));
   const hookOut = easeIn(progress(t, HOOK - 450, 400));
+  const teaserIn = easeOut(progress(t, 700, 450));
   // Compact header and list area.
   const bodyIn = easeOut(progress(t, HOOK - 150, 450));
   const bodyOut = easeIn(progress(t, listEnd - 100, 450));
+  const pickIn = easeOut(progress(t, HOOK + SLOT * 1.2, 500));
   // Outro.
   const outroIn = easeOut(progress(t, listEnd + 250, 600));
-  const ctaIn = easeOut(progress(t, listEnd + 900, 500));
+  const lineIn = easeOut(progress(t, listEnd + 650, 500));
+  const ctaIn = easeOut(progress(t, listEnd + 1100, 500));
 
   const slot = Math.floor((t - HOOK) / SLOT);
   const slotT = t - HOOK - slot * SLOT;
@@ -91,6 +100,14 @@ export function ListShort({ data, brand, t }: { data: ListShortData; brand: Bran
             </span>
             <h1 className="fm-display text-[112px]">{data.title}</h1>
             {data.subtitle ? <p className="mt-8 text-[38px] leading-[1.3] text-fm-muted">{data.subtitle}</p> : null}
+            {data.teaser ? (
+              <span
+                className="mt-[48px] self-start rounded-full border-2 border-fm-accent px-[32px] py-[14px] text-[40px] font-bold text-fm-accent"
+                style={motion(teaserIn, 0, (1 - teaserIn) * 24, 0.9 + 0.1 * teaserIn)}
+              >
+                {data.teaser}
+              </span>
+            ) : null}
           </div>
         ) : null}
 
@@ -160,6 +177,16 @@ export function ListShort({ data, brand, t }: { data: ListShortData; brand: Bran
                 );
               })}
             </ol>
+
+            {data.pickPrompt ? (
+              <p
+                className="mt-auto flex items-center gap-[16px] pt-[24px] text-[30px] font-semibold text-fm-accent"
+                style={motion(pickIn, 0, (1 - pickIn) * 20)}
+              >
+                <span className="size-[14px] shrink-0 rounded-full bg-fm-accent" />
+                {data.pickPrompt}
+              </p>
+            ) : null}
           </div>
         ) : null}
 
@@ -170,7 +197,12 @@ export function ListShort({ data, brand, t }: { data: ListShortData; brand: Bran
               <span className="h-[4px] w-[64px] rounded-full bg-fm-accent" />
               Senin sıran
             </span>
-            <h2 className="fm-display text-[104px]">{data.outroTitle}</h2>
+            <h2 className="fm-display text-[96px]">{data.outroTitle}</h2>
+            {data.outroLine ? (
+              <p className="mt-[36px] text-[42px] leading-[1.3] text-fm-muted" style={motion(lineIn, 0, (1 - lineIn) * 24)}>
+                {data.outroLine}
+              </p>
+            ) : null}
             <span
               className="mt-[56px] self-start rounded-full bg-fm-accent px-[40px] py-[20px] text-[44px] font-bold text-fm-on-accent"
               style={motion(ctaIn, 0, (1 - ctaIn) * 30, 0.9 + 0.1 * ctaIn)}
