@@ -26,6 +26,7 @@ Günlük paylaşımın teknik kuralları `content/README.md` içindedir; bu dosy
 ## İçerik tonu
 - Türkçe, "sen" dili, bir iki emoji, sonunda yorum isteyen bir soru. X metni 280 karakter altı.
 - Uygun türler: ipucu, anket, ülke/tema ilk 11'leri, listeler, duyuru. Gerçek futbolcu kullanılabilir (örn. dünya karması); kesin olmayan bilgi yazılmaz, sıralamalar görüş olarak sunulur.
+- **Görünüm (22 Aralık'ta sahibi onayladı):** Kanal teması `sinyor` (koyu kahve + kehribar), logo sahibinin fotoğrafı (`public/brand/sinyor-avatar.png`). İkisi `content/brand.json` içinde; neon yeşil eski temaya dönülmez. Kartlar 2x çözünürlükte üretilir (Instagram 2160×2700, X 3200×1800).
 - **Kullanılmayacak isimler:** Hakan Şükür hiçbir içerikte (kart, metin, alt yazı, video) yer almaz. Sahibinin kararı.
 
 ## Yayınlananlar / planlananlar
