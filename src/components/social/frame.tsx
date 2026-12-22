@@ -53,7 +53,7 @@ export function CardFrame({ format, brand, tag, children }: CardFrameProps) {
       <header className="relative flex items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           {brand.logo ? (
-            <img src={brand.logo} alt="" className="h-[48px] w-auto max-w-[160px] object-contain" />
+            <img src={brand.logo} alt="" className="h-[56px] w-auto max-w-[160px] object-contain" />
           ) : (
             <span className="grid size-[44px] place-items-center rounded-[12px] bg-fm-accent">
               <span className="size-[16px] rotate-45 rounded-[3px] bg-fm-on-accent" />

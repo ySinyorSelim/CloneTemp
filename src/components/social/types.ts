@@ -16,7 +16,7 @@ export type Format = {
   layout: Layout;
 };
 
-export type ThemeId = "night" | "violet" | "ember" | "ice" | "paper";
+export type ThemeId = "sinyor" | "night" | "violet" | "ember" | "ice" | "paper";
 
 export type Theme = {
   id: ThemeId;

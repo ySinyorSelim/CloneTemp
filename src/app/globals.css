@@ -160,6 +160,16 @@
   --fm-accent: #c8f53a;
   --fm-on-accent: #0b0f14;
 }
+/* Channel theme: espresso and amber, taken from the warm tones of the channel photo. */
+[data-fm-theme="sinyor"] {
+  --fm-bg: #120d0a;
+  --fm-surface: #1e1611;
+  --fm-line: rgb(255 236 214 / 0.1);
+  --fm-text: #f8f0e6;
+  --fm-muted: #ad9a8a;
+  --fm-accent: #f2a93b;
+  --fm-on-accent: #120d0a;
+}
 [data-fm-theme="violet"] {
   --fm-bg: #0e0b1c;
   --fm-surface: #18142c;
