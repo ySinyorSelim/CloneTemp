@@ -62,8 +62,8 @@ export function CardFrame({ format, brand, tag, children }: CardFrameProps) {
           <span className="fm-display text-[26px] tracking-normal">{brand.name}</span>
         </div>
         {tag ? (
-          <span className="fm-label flex items-center gap-3 rounded-full border border-fm-line bg-fm-surface px-5 py-2.5 text-[17px]">
-            <span className="size-[9px] rounded-full bg-fm-accent" />
+          <span className="fm-label flex items-center gap-3 rounded-full border border-fm-accent/40 bg-fm-surface px-6 py-3 text-[24px] text-fm-text">
+            <span className="size-[12px] rounded-full bg-fm-accent" />
             {tag}
           </span>
         ) : null}

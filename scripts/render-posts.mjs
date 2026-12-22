@@ -73,7 +73,7 @@ try {
     const slug = file.replace(/\.json$/, "");
     const post = JSON.parse(await readFile(path.join(postsDir, file), "utf8"));
     post.brand = { ...sharedBrand, ...post.brand };
-    const context = await browser.newContext({ viewport: { width: 1800, height: 1200 }, deviceScaleFactor: 1 });
+    const context = await browser.newContext({ viewport: { width: 1800, height: 1200 }, deviceScaleFactor: 2 });
     await context.addInitScript((value) => window.localStorage.setItem("fm-render-post", value), JSON.stringify(post));
     const page = await context.newPage();
     await page.goto(`${baseUrl}/render`);

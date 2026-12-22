@@ -17,7 +17,8 @@ type AnnouncementData = {
 function AnnouncementCard({ data, format, brand }: TemplateProps<AnnouncementData>) {
   const layout = format.layout;
   const wide = layout === "wide";
-  const big = !data.image && !wide;
+  // Without an image the text is the whole card, so it is set large in every layout.
+  const big = !data.image;
 
   const image = data.image ? (
     <div className={cn("min-h-0 overflow-hidden rounded-[28px] border border-fm-line", wide ? "w-[620px] shrink-0" : "flex-1")}>
@@ -36,7 +37,7 @@ function AnnouncementCard({ data, format, brand }: TemplateProps<AnnouncementDat
       <h1
         className={cn(
           "fm-display mt-6",
-          big ? (layout === "square" ? "text-[84px]" : "text-[104px]") : wide ? "text-[68px]" : "text-[64px]",
+          big ? (layout === "square" ? "text-[84px]" : wide ? "text-[112px]" : "text-[104px]") : wide ? "text-[68px]" : "text-[64px]",
         )}
       >
         {data.title}
@@ -50,7 +51,8 @@ function AnnouncementCard({ data, format, brand }: TemplateProps<AnnouncementDat
             <li
               key={i}
               className={cn(
-                "rounded-full px-6 py-2.5 text-[23px] font-semibold",
+                "rounded-full font-semibold",
+                big ? "px-8 py-3.5 text-[30px]" : "px-6 py-2.5 text-[23px]",
                 i === 0 ? "bg-fm-accent text-fm-on-accent" : "border border-fm-line bg-fm-surface",
               )}
             >
