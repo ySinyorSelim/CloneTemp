@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Turns a list post in content/posts/ into a vertical MP4 for Reels and Shorts.
+ * Turns a list or starting-XI post in content/posts/ into a vertical MP4 for Reels and Shorts.
  *
  *   node scripts/render-short.mjs 2026-12-21-meydan-okumalar
  *   node scripts/render-short.mjs 2026-12-21 --url http://localhost:3000   # reuse a running server
@@ -91,15 +91,14 @@ try {
   await waitForServer(`${baseUrl}/short`);
   const browser = await chromium.launch();
   for (const { slug, post } of shorts) {
+    const lineup = ["lineup", "nations-lineup"].includes(post.template);
     const short = {
+      kind: lineup ? "lineup" : "list",
       brand: { ...sharedBrand, ...post.brand },
-      data: {
-        tag: post.data.tag,
-        title: post.data.title,
-        subtitle: post.data.subtitle,
-        items: post.data.items,
-        ...post.short,
-      },
+      // Lineup videos take the whole team from the post; list videos take the items.
+      data: lineup
+        ? { ...post.data, ...post.short }
+        : { tag: post.data.tag, title: post.data.title, subtitle: post.data.subtitle, items: post.data.items, ...post.short },
     };
     const context = await browser.newContext({ viewport: { width: 1200, height: 2000 }, deviceScaleFactor: 1 });
     await context.addInitScript((value) => window.localStorage.setItem("fm-render-short", value), JSON.stringify(short));

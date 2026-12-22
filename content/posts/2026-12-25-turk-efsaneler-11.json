@@ -1,7 +1,10 @@
 {
   "date": "2026-12-25",
   "template": "lineup",
-  "formats": ["ig-portrait", "x-landscape"],
+  "formats": [
+    "ig-portrait",
+    "x-landscape"
+  ],
   "caption": {
     "instagram": "Türk futbolunun efsanelerinden bir ilk 11 kurduk. 🇹🇷\n\nBu bizim seçimimiz; eminiz ki seninki farklıdır.\n\nKimi çıkarır, yerine kimi koyardın? Yorumlara yaz.\n\n#footballmanager #fm #fmtürkiye #ilk11",
     "x": "Türk futbolunun efsanelerinden bir ilk 11. 🇹🇷\n\nBu bizim seçimimiz, seninki farklıdır.\n\nKimi çıkarır, yerine kimi koyardın?\n\n#FM #FootballManager"
@@ -16,19 +19,98 @@
     "coachLabel": "Teknik Direktör",
     "coach": "Fatih Terim",
     "players": [
-      { "number": "1", "name": "Rüştü", "nation": "", "rating": "", "photo": "" },
-      { "number": "3", "name": "Hakan Ünsal", "nation": "", "rating": "", "photo": "" },
-      { "number": "4", "name": "Alpay", "nation": "", "rating": "", "photo": "" },
-      { "number": "5", "name": "Bülent Korkmaz", "nation": "", "rating": "", "photo": "" },
-      { "number": "2", "name": "Fatih Akyel", "nation": "", "rating": "", "photo": "" },
-      { "number": "11", "name": "Arda Turan", "nation": "", "rating": "", "photo": "" },
-      { "number": "8", "name": "Emre", "nation": "", "rating": "", "photo": "" },
-      { "number": "6", "name": "Tugay", "nation": "", "rating": "", "photo": "" },
-      { "number": "7", "name": "Okan Buruk", "nation": "", "rating": "", "photo": "" },
-      { "number": "10", "name": "Metin Oktay", "nation": "", "rating": "", "photo": "" },
-      { "number": "9", "name": "Tanju Çolak", "nation": "", "rating": "", "photo": "" }
+      {
+        "number": "1",
+        "name": "Rüştü",
+        "nation": "",
+        "rating": "",
+        "photo": ""
+      },
+      {
+        "number": "3",
+        "name": "Hakan Ünsal",
+        "nation": "",
+        "rating": "",
+        "photo": ""
+      },
+      {
+        "number": "4",
+        "name": "Alpay",
+        "nation": "",
+        "rating": "",
+        "photo": ""
+      },
+      {
+        "number": "5",
+        "name": "Bülent Korkmaz",
+        "nation": "",
+        "rating": "",
+        "photo": ""
+      },
+      {
+        "number": "2",
+        "name": "Fatih Akyel",
+        "nation": "",
+        "rating": "",
+        "photo": ""
+      },
+      {
+        "number": "11",
+        "name": "Arda Turan",
+        "nation": "",
+        "rating": "",
+        "photo": ""
+      },
+      {
+        "number": "8",
+        "name": "Emre",
+        "nation": "",
+        "rating": "",
+        "photo": ""
+      },
+      {
+        "number": "6",
+        "name": "Tugay",
+        "nation": "",
+        "rating": "",
+        "photo": ""
+      },
+      {
+        "number": "7",
+        "name": "Okan Buruk",
+        "nation": "",
+        "rating": "",
+        "photo": ""
+      },
+      {
+        "number": "10",
+        "name": "Metin Oktay",
+        "nation": "",
+        "rating": "",
+        "photo": ""
+      },
+      {
+        "number": "9",
+        "name": "Tanju Çolak",
+        "nation": "",
+        "rating": "",
+        "photo": ""
+      }
     ],
     "benchLabel": "Yedekler",
-    "bench": ["Lefter", "Nihat Kahveci", "Hamit Altıntop", "Rıdvan Dilmen", "Hami Mandıralı"]
+    "bench": [
+      "Lefter",
+      "Nihat Kahveci",
+      "Hamit Altıntop",
+      "Rıdvan Dilmen",
+      "Hami Mandıralı"
+    ]
+  },
+  "short": {
+    "teaser": "Forvet hattı tartışma çıkarır 👀",
+    "pickPrompt": "Kimi çıkarırdın? Aklında tut",
+    "outroTitle": "Bu 11 sahaya çıksa?",
+    "outroLine": "Kimi çıkarır, yerine kimi koyardın? Yedeklerden biri mi, listede olmayan biri mi?",
+    "outroCta": "Çıkan → giren yaz 👇"
   }
 }

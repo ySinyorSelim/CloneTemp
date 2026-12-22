@@ -1,8 +1,8 @@
-import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { CardFrame, Flag, StarValue } from "../frame";
 import { getFormat } from "../formats";
 import type { Brand } from "../types";
+import { clamp, easeIn, easeOut, motion, progress } from "./motion";
 
 export type ShortItem = { name: string; nation?: string; detail?: string; value?: string };
 
@@ -35,16 +35,6 @@ export function listShortDuration(data: ListShortData): number {
 /** Section lengths in seconds, so the soundtrack can put a downbeat on every item change. */
 export function listShortTimeline(data: ListShortData) {
   return { hook: HOOK / 1000, slot: SLOT / 1000, count: data.items.length, outro: OUTRO / 1000 };
-}
-
-const clamp = (v: number) => Math.min(1, Math.max(0, v));
-const progress = (t: number, start: number, length: number) => clamp((t - start) / length);
-const easeOut = (v: number) => 1 - (1 - v) ** 3;
-const easeIn = (v: number) => v ** 3;
-
-/** Animated values change every frame, so they are the one place inline styles are used. */
-function motion(opacity: number, x = 0, y = 0, scale = 1): CSSProperties {
-  return { opacity, transform: `translate(${x}px, ${y}px) scale(${scale})` };
 }
 
 /**

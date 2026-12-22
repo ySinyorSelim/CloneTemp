@@ -3,12 +3,31 @@
 import { useEffect, useState } from "react";
 import { DEFAULT_BRAND } from "../formats";
 import type { Brand } from "../types";
+import { LineupShort, lineupShortDuration, lineupShortTimeline, type LineupShortData } from "./lineup-short";
 import { ListShort, listShortDuration, listShortTimeline, type ListShortData } from "./list-short";
 
 /** Where `scripts/render-short.mjs` puts the short before the page loads. */
 const STORAGE_KEY = "fm-render-short";
 
-type ShortPost = { data: ListShortData; brand?: Partial<Brand> };
+/** `kind` picks the video: a ranked list, or a starting XI filling the pitch. */
+type ShortPost =
+  | { kind?: "list"; data: ListShortData; brand?: Partial<Brand> }
+  | { kind: "lineup"; data: LineupShortData; brand?: Partial<Brand> };
+
+function shortVideo(short: ShortPost, brand: Brand, time: number) {
+  if (short.kind === "lineup") {
+    return {
+      duration: lineupShortDuration(short.data),
+      timeline: lineupShortTimeline(short.data),
+      frame: <LineupShort data={short.data} brand={brand} t={time} />,
+    };
+  }
+  return {
+    duration: listShortDuration(short.data),
+    timeline: listShortTimeline(short.data),
+    frame: <ListShort data={short.data} brand={brand} t={time} />,
+  };
+}
 
 declare global {
   interface Window {
@@ -50,16 +69,16 @@ export function ShortStage() {
     return <p data-render-error className="p-6 text-sm">Gösterilecek video bulunamadı.</p>;
   }
 
-  const brand = { ...DEFAULT_BRAND, ...short.brand };
+  const video = shortVideo(short, { ...DEFAULT_BRAND, ...short.brand }, time);
   return (
     <div
       data-render-ready={ready ? "" : undefined}
-      data-short-duration={listShortDuration(short.data)}
-      data-short-timeline={JSON.stringify(listShortTimeline(short.data))}
+      data-short-duration={video.duration}
+      data-short-timeline={JSON.stringify(video.timeline)}
       className="inline-block bg-black"
     >
       <div data-short-frame={time} className="w-fit">
-        <ListShort data={short.data} brand={brand} t={time} />
+        {video.frame}
       </div>
     </div>
   );

@@ -4,9 +4,9 @@ import { defineTemplate } from "../define";
 import { Avatar, CardFrame, Flag, Label, Panel } from "../frame";
 import type { Field, Layout, TemplateProps } from "../types";
 
-type LineupPlayer = { name: string; number: string; nation: string; rating: string; photo: string };
+export type LineupPlayer = { name: string; number: string; nation: string; rating: string; photo: string };
 
-type LineupData = {
+export type LineupData = {
   tag: string;
   title: string;
   subtitle: string;
@@ -28,7 +28,7 @@ const FORMATIONS = [
 type Spot = { depth: number; lateral: number };
 
 /** "4-2-3-1" → pitch spots, goalkeeper first, then each line left to right. */
-function formationSpots(formation: string): Spot[] {
+export function formationSpots(formation: string): Spot[] {
   let lines = formation
     .split(/[^0-9]+/)
     .map(Number)
@@ -62,7 +62,7 @@ function titleSize(title: string, layout: Layout): string {
   return title.length <= 16 ? "text-[68px]" : "text-[54px]";
 }
 
-function PitchLines({ wide }: { wide: boolean }) {
+export function PitchLines({ wide }: { wide: boolean }) {
   // Drawn for a vertical 68×105 pitch; the wide variant swaps the axes.
   const rect = (x: number, y: number, w: number, h: number) =>
     wide ? { x: y, y: x, width: h, height: w } : { x, y, width: w, height: h };
