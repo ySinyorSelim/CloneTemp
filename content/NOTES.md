@@ -26,6 +26,7 @@ Günlük paylaşımın teknik kuralları `content/README.md` içindedir; bu dosy
 ## İçerik tonu
 - Türkçe, "sen" dili, bir iki emoji, sonunda yorum isteyen bir soru. X metni 280 karakter altı.
 - Uygun türler: ipucu, anket, ülke/tema ilk 11'leri, listeler, duyuru. Gerçek futbolcu kullanılabilir (örn. dünya karması); kesin olmayan bilgi yazılmaz, sıralamalar görüş olarak sunulur.
+- **Kullanılmayacak isimler:** Hakan Şükür hiçbir içerikte (kart, metin, alt yazı, video) yer almaz. Sahibinin kararı.
 
 ## Yayınlananlar / planlananlar
 Güncel liste `content/schedule.json` içinde (Buffer gönderi kimlikleriyle).
