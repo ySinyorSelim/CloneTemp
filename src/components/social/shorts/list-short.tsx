@@ -45,6 +45,10 @@ export function listShortTimeline(data: ListShortData) {
 export function ListShort({ data, brand, t }: { data: ListShortData; brand: Brand; t: number }) {
   const format = getFormat("ig-story");
   const total = data.items.length;
+  // Long lists get a smaller spotlight and tighter rows so every row and the prompt fit.
+  const dense = total > 8;
+  const longestWord = Math.max(...data.title.split(/\s+/).map((w) => w.length), 1);
+  const hookSize = longestWord <= 9 ? "text-[112px]" : longestWord <= 12 ? "text-[92px]" : "text-[78px]";
   const sequence = data.items
     .map((item, index) => ({ item, rank: index + 1 }))
     .sort((a, b) => (data.order === "countdown" ? b.rank - a.rank : a.rank - b.rank));
@@ -88,7 +92,7 @@ export function ListShort({ data, brand, t }: { data: ListShortData; brand: Bran
               <span className="h-[4px] w-[64px] rounded-full bg-fm-accent" />
               {total} madde
             </span>
-            <h1 className="fm-display text-[112px]">{data.title}</h1>
+            <h1 className={cn("fm-display", hookSize)}>{data.title}</h1>
             {data.subtitle ? <p className="mt-8 text-[38px] leading-[1.3] text-fm-muted">{data.subtitle}</p> : null}
             {data.teaser ? (
               <span
@@ -106,7 +110,7 @@ export function ListShort({ data, brand, t }: { data: ListShortData; brand: Bran
           <div className="absolute inset-0 flex flex-col pt-[40px]" style={motion(bodyIn * (1 - bodyOut))}>
             <h2 className="fm-display text-[52px]">{data.title}</h2>
 
-            <div className="relative mt-[36px] h-[400px] shrink-0">
+            <div className={cn("relative mt-[36px] shrink-0", dense ? "h-[340px]" : "h-[400px]")}>
               {current ? (
                 <div
                   className="absolute inset-0 flex flex-col justify-center rounded-[36px] border-2 border-fm-accent bg-fm-surface px-[52px]"
@@ -133,7 +137,7 @@ export function ListShort({ data, brand, t }: { data: ListShortData; brand: Bran
               ) : null}
             </div>
 
-            <ol className="mt-[32px] flex flex-col gap-[12px]">
+            <ol className={cn("flex flex-col", dense ? "mt-[24px] gap-[9px]" : "mt-[32px] gap-[12px]")}>
               {sequence.map(({ item, rank }, index) => {
                 // A row joins the list once its spotlight is half way through.
                 const rowIn = easeOut(progress(t, HOOK + index * SLOT + SLOT * 0.55, 350));
@@ -143,7 +147,8 @@ export function ListShort({ data, brand, t }: { data: ListShortData; brand: Bran
                   <li
                     key={rank}
                     className={cn(
-                      "flex h-[60px] items-center gap-[20px] rounded-[18px] border px-[24px] text-[30px]",
+                      "flex items-center gap-[20px] rounded-[18px] border px-[24px] text-[30px]",
+                      dense ? "h-[54px]" : "h-[60px]",
                       active ? "border-fm-accent bg-fm-surface" : "border-fm-line bg-fm-surface/60",
                     )}
                     style={motion(rowIn, 0, (1 - rowIn) * 24)}

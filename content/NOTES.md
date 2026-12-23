@@ -27,6 +27,8 @@ Günlük paylaşımın teknik kuralları `content/README.md` içindedir; bu dosy
 - Türkçe, "sen" dili, bir iki emoji, sonunda yorum isteyen bir soru. X metni 280 karakter altı.
 - Uygun türler: ipucu, anket, ülke/tema ilk 11'leri, listeler, duyuru. Gerçek futbolcu kullanılabilir (örn. dünya karması); kesin olmayan bilgi yazılmaz, sıralamalar görüş olarak sunulur.
 - **Görünüm (22 Aralık'ta sahibi onayladı):** Kanal teması `sinyor` (koyu kahve + kehribar), logo sahibinin fotoğrafı (`public/brand/sinyor-avatar.png`). İkisi `content/brand.json` içinde; neon yeşil eski temaya dönülmez. Kartlar 2x çözünürlükte üretilir (Instagram 2160×2700, X 3200×1800).
+- **Liste uzunluğu:** Listeler en fazla 10 kişi/madde olur (sahibinin kararı, 23 Aralık).
+- **Oyuncu verisi:** `content/data/fm27-wonderkids.json` theFMU FM27 Wonderkids sayfasından alındı (isim, kulüp, yaş, mevki, rol, potansiyel yıldızı, PY). Oyuncu içeriklerinde yalnız bu veriyi kullan, kaynağı "Veri: theFMU" diye yaz. Negatif PY değerleri her kariyerde değişen aralıktır; sayı olarak yazma, yıldızı göster.
 - **Kullanılmayacak isimler:** Hakan Şükür hiçbir içerikte (kart, metin, alt yazı, video) yer almaz. Sahibinin kararı.
 
 ## Yayınlananlar / planlananlar
