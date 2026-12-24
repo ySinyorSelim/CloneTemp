@@ -1,16 +1,86 @@
 {
   "timezone": "Europe/Istanbul",
   "slots": [
-    "20:00",
-    "12:30",
-    "18:00",
     "17:00"
   ],
   "experiment": {
     "started": "2026-12-17",
     "review": "2026-12-24 morning run",
     "decideAfter": "2026-12-24",
-    "results": []
+    "results": [
+      {
+        "slot": "17:00",
+        "posts": [
+          "2026-12-17",
+          "2026-12-21"
+        ],
+        "xImpressions": [
+          2625,
+          1255
+        ],
+        "igReach": [
+          206,
+          112
+        ],
+        "avgXImpressions": 1940,
+        "avgIgReach": 159
+      },
+      {
+        "slot": "20:00",
+        "posts": [
+          "2026-12-18",
+          "2026-12-22"
+        ],
+        "xImpressions": [
+          3327,
+          899
+        ],
+        "igReach": [
+          116,
+          55
+        ],
+        "avgXImpressions": 2113,
+        "avgIgReach": 86
+      },
+      {
+        "slot": "18:00",
+        "posts": [
+          "2026-12-20"
+        ],
+        "xImpressions": [
+          1281
+        ],
+        "igReach": [
+          101
+        ],
+        "avgXImpressions": 1281,
+        "avgIgReach": 101
+      },
+      {
+        "slot": "12:30",
+        "posts": [
+          "2026-12-19",
+          "2026-12-23"
+        ],
+        "xImpressions": [
+          931,
+          499
+        ],
+        "igReach": [
+          71,
+          93
+        ],
+        "avgXImpressions": 715,
+        "avgIgReach": 82,
+        "note": "23 Aralık verisi yayından ~21 saat sonra okundu"
+      }
+    ],
+    "decision": {
+      "date": "2026-12-24",
+      "slot": "17:00",
+      "why": "Instagram erişiminde açık ara en iyi (ort. 159, diğerleri 82–101); X'te 20:00 ile başa baş (1940 / 2113). Az örnek: içerik konusu da etkiliyor, aylık kontrolle izlenecek.",
+      "nextCheck": "2027-01-24"
+    }
   },
   "posts": [
     {
@@ -65,7 +135,7 @@
     {
       "date": "2026-12-24",
       "post": "2026-12-24-anket-dizilis",
-      "slot": "18:00",
+      "slot": "17:00",
       "instagram": "6b28c35d544619e160655dbb",
       "x": "6b28c35f69ca630ae2798bf4"
     },
@@ -79,9 +149,16 @@
     {
       "date": "2026-12-26",
       "post": "2026-12-26-turk-wonderkidler",
-      "slot": "20:00",
+      "slot": "17:00",
       "instagram": "6b2b6e4d0e2d6912ecdc7d24",
       "x": "6b2b6e660e2d6912ecdc8860"
+    },
+    {
+      "date": "2026-12-27",
+      "post": "2026-12-27-ipucu-kiralik",
+      "slot": "17:00",
+      "instagram": "6b2cb819cf4001168b5ac5bc",
+      "x": "6b2cb81c2880381f193a3b44"
     }
   ]
 }

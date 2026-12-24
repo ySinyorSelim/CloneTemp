@@ -19,7 +19,7 @@ Günlük paylaşımın teknik kuralları `content/README.md` içindedir; bu dosy
 - Paylaşımlar Buffer üzerinden **otomatik** planlanır ve yayınlanır; onay beklenmez.
 - **Söz verilmez**: "en çok oy alanla başlıyoruz", "videoda cevaplıyorum" gibi ifadeler yok. Sorulara sahibi kendisi cevap verir.
 - Geç saat istemiyor: 22:00 kaldırıldı. Denenen saatler 12:30, 17:00, 18:00, 20:00.
-- **Saat testi bir hafta**: 17–23 Aralık; 24 Aralık sabahı sonuç çıkarılıp en iyi saate geçilir ve sahibine yazılır.
+- **Saat testi bitti (24 Aralık):** Kazanan 17:00. Bütün gönderiler artık 17:00'de; ayda bir (sonraki 24 Ocak) metrikler yeniden kontrol edilir. Ayrıntı `schedule.json` → `experiment`.
 - **Oyuncu günü çarşamba**: sahibi haftalık oyuncuların FM profil ekranlarını + yüz paketinden yüzleri gönderir. Sayılar ekrandan okunur, hiçbir şey uydurulmaz; puan/yıldız verilmediyse boş kalır (şablon gizler). Oyuncu yoksa o gün normal içerik.
 - Test kartları (Mbappé, Xabi Alonso) planlanmadı; beğenildi. Değer kutularındaki kesilme düzeltildi.
 
