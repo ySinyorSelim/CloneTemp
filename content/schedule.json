@@ -144,28 +144,39 @@
       "post": "2026-12-25-turk-efsaneler-11",
       "slot": "17:00",
       "instagram": "6b2a14a4b3fbd43a63bb0dd7",
-      "x": "6b2a14a78ce2727aa126d885"
+      "x": "6b2a14a78ce2727aa126d885",
+      "youtube": "6b2e0e961444d0e1aa2dd61a",
+      "instagramType": "reel"
     },
     {
       "date": "2026-12-26",
       "post": "2026-12-26-turk-wonderkidler",
       "slot": "17:00",
       "instagram": "6b2b6e4d0e2d6912ecdc7d24",
-      "x": "6b2b6e660e2d6912ecdc8860"
+      "x": "6b2b6e660e2d6912ecdc8860",
+      "youtube": "6b2e0e9820526577bb3ae9e4",
+      "instagramType": "reel"
     },
     {
       "date": "2026-12-27",
       "post": "2026-12-27-ipucu-kiralik",
       "slot": "17:00",
       "instagram": "6b2cb819cf4001168b5ac5bc",
-      "x": "6b2cb81c2880381f193a3b44"
+      "x": "6b2cb81c2880381f193a3b44",
+      "instagramType": "reel"
     },
     {
       "date": "2026-12-28",
       "post": "2026-12-28-anket-ilk-sezon",
       "slot": "17:00",
       "instagram": "6b2e0bd820526577bb3a174b",
-      "x": "6b2e0be22b0a871074b37d6b"
+      "x": "6b2e0be22b0a871074b37d6b",
+      "instagramType": "reel"
     }
-  ]
+  ],
+  "channels": {
+    "instagram": "6b238f08b77058c040f6a54d",
+    "x": "6b238f42b77058c040f6a713",
+    "youtube": "6b2e0e4f01be4a856cee6126"
+  }
 }
