@@ -7,7 +7,7 @@ Posts for the Sinyor Selim channel are written here, rendered to PNG and schedul
 - `posts/<date>-<slug>.json` — one post: `template` (a template id from `src/components/social/templates`), `formats`, `caption.instagram`, `caption.x` and the template `data`.
 - `brand.json` — branding merged into every rendered post (the game logo).
 - `schedule.json` — what has been scheduled, at which slot, with the Buffer post ids. Also holds the slot rotation and the results of the time-of-day experiment.
-- `out/` — rendered images (not committed). Produce them with `node scripts/render-posts.mjs [name filter]`.
+- `out/` — rendered images and videos (not committed). Images: `node scripts/render-posts.mjs [name filter]`. Vertical video: `node scripts/render-short.mjs [name filter]` (needs the post's `short` object).
 
 ## Content rules
 
@@ -19,6 +19,16 @@ Posts for the Sinyor Selim channel are written here, rendered to PNG and schedul
 - Weekly rhythm, varied so the same template never runs two days in a row: tip, poll, themed XI, list, tip, tactic or list, announcement or poll.
 - Wednesday is player day. The owner sends FM profile screenshots for the week; each becomes a dated `player-review` (or `staff-recommendation`) post file for the next free Wednesday, with every number read from the screenshot and nothing added (leave rating and stars empty unless given). If no player post exists for a Wednesday, publish an ordinary post instead and do not invent one.
 - Look at every rendered image before uploading: no clipped or overflowing text, flags and logo present.
+
+## Video first (owner's decision, 25 December)
+
+- **Instagram gets a Reel, not an image.** Every post needs a `short` object (`teaser`, `pickPrompt`, `outroTitle`, `outroLine`, `outroCta`; lists also `order`) so `render-short.mjs` can make the 1080×1920 video. Supported templates: `top-list` (ranking), `lineup` / `nations-lineup` (XI on the pitch), `tip` (steps), `poll` (options). Write posts in one of these.
+- **X keeps the landscape image card** from `render-posts.mjs`. No video on X.
+- **YouTube Shorts**: the same video, once a YouTube channel is connected in Buffer (`list_channels` shows `service: youtube`). Title: the post title, ≤ 100 characters; description: the Instagram caption; `metadata.youtube`: `{type: "short", title, categoryId: "20"}` (Gaming). Until it is connected, skip YouTube and say so in the summary.
+- Music is synthesised by `scripts/short-music.py` and owned by the channel (nothing sampled). Lists and XIs use the punchy `drive` style, tips and polls the calmer `lofi` style; `short.music` overrides.
+- Before uploading, look at four frames of the video (hook, first card, full list, question): no clipped text.
+- Instagram reel: upload the MP4, `metadata.instagram = {type: "reel", shouldShareToFeed: true}`, video `thumbnailOffset` 1300 (the hook title).
+- The free Buffer plan holds 10 scheduled posts. With two channels keep today + 3 days (8). Once YouTube is connected (three channels) keep today + 2 days (9).
 
 ## Scheduling
 

@@ -5,14 +5,16 @@ import { DEFAULT_BRAND } from "../formats";
 import type { Brand } from "../types";
 import { LineupShort, lineupShortDuration, lineupShortTimeline, type LineupShortData } from "./lineup-short";
 import { ListShort, listShortDuration, listShortTimeline, type ListShortData } from "./list-short";
+import { StepsShort, stepsShortDuration, stepsShortTimeline, type StepsShortData } from "./steps-short";
 
 /** Where `scripts/render-short.mjs` puts the short before the page loads. */
 const STORAGE_KEY = "fm-render-short";
 
-/** `kind` picks the video: a ranked list, or a starting XI filling the pitch. */
+/** `kind` picks the video: a ranked list, a starting XI filling the pitch, or tip steps / poll options. */
 type ShortPost =
   | { kind?: "list"; data: ListShortData; brand?: Partial<Brand> }
-  | { kind: "lineup"; data: LineupShortData; brand?: Partial<Brand> };
+  | { kind: "lineup"; data: LineupShortData; brand?: Partial<Brand> }
+  | { kind: "steps"; data: StepsShortData; brand?: Partial<Brand> };
 
 function shortVideo(short: ShortPost, brand: Brand, time: number) {
   if (short.kind === "lineup") {
@@ -20,6 +22,13 @@ function shortVideo(short: ShortPost, brand: Brand, time: number) {
       duration: lineupShortDuration(short.data),
       timeline: lineupShortTimeline(short.data),
       frame: <LineupShort data={short.data} brand={brand} t={time} />,
+    };
+  }
+  if (short.kind === "steps") {
+    return {
+      duration: stepsShortDuration(short.data),
+      timeline: stepsShortTimeline(short.data),
+      frame: <StepsShort data={short.data} brand={brand} t={time} />,
     };
   }
   return {

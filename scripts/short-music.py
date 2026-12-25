@@ -10,6 +10,8 @@ the closing question drops the drums for a held chord.
     python3 scripts/short-music.py --hook 2.4 --slot 2.0 --count 8 --outro 3.4 --seed 21 out.wav
 
 `--seed` picks the key and chord progression so daily videos do not all sound the same.
+`--style drive` (default) is the punchy electronic track; `--style lofi` is a warm, swung
+electric-piano bed with vinyl noise, for tips and polls where people read longer.
 Needs only numpy.
 """
 import argparse
@@ -221,6 +223,118 @@ def build(hook, slot, count, outro, seed):
     return out
 
 
+# --- "lofi": warmer bed for tips and polls -------------------------------------------
+LOFI_PROGRESSIONS = [
+    # (root offset, chord tones from root) - jazzy 7th/9th voicings in a minor key
+    [(0, [0, 3, 7, 10, 14]), (5, [0, 3, 7, 10]), (10, [0, 4, 7, 11]), (3, [0, 4, 7, 11, 14])],
+    [(0, [0, 3, 7, 10, 14]), (8, [0, 4, 7, 11]), (3, [0, 4, 7, 11]), (10, [0, 4, 7, 10])],
+    [(0, [0, 3, 7, 10]), (10, [0, 4, 7, 10, 14]), (8, [0, 4, 7, 11]), (7, [0, 4, 7, 10])],
+]
+
+
+def epiano(freq, length):
+    """Soft electric-piano note: sine with a decaying bell partial and a little tremolo."""
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    body = np.sin(2 * np.pi * freq * t) + 0.25 * np.sin(2 * np.pi * freq * 2 * t) * np.exp(-t / 0.4)
+    bell = 0.12 * np.sin(2 * np.pi * freq * 7.0 * t) * np.exp(-t / 0.05)
+    e = np.minimum(1, t / 0.008) * np.exp(-t / 1.6) * np.clip((length - t) / 0.25, 0, 1)
+    trem = 1 + 0.08 * np.sin(2 * np.pi * 4.5 * t)
+    return (body + bell) * e * trem * 0.18
+
+
+def soft_kick():
+    n = int(0.4 * SR)
+    t = np.arange(n) / SR
+    freq = 48 + 70 * np.exp(-t / 0.03)
+    return np.sin(2 * np.pi * np.cumsum(freq) / SR) * np.exp(-t / 0.18) * 0.9
+
+
+def soft_snare(rng):
+    n = int(0.25 * SR)
+    t = np.arange(n) / SR
+    noise = fft_filter(rng.standard_normal(n), low=1200, high=5000) * np.exp(-t / 0.06)
+    tone = np.sin(2 * np.pi * 185 * t) * np.exp(-t / 0.03)
+    return (noise * 0.35 + tone * 0.25)
+
+
+def vinyl(rng, seconds):
+    n = int(seconds * SR)
+    hiss = fft_filter(rng.standard_normal(n), low=2500, high=9000) * 0.012
+    crackle = np.zeros(n)
+    idx = rng.integers(0, n, int(seconds * 14))
+    crackle[idx] = rng.uniform(0.05, 0.25, len(idx)) * rng.choice([-1, 1], len(idx))
+    return hiss + fft_filter(crackle, low=1500)
+
+
+def build_lofi(hook, slot, count, outro, seed):
+    rng = np.random.default_rng(seed)
+    key = KEYS[seed % len(KEYS)] - 12  # keys an octave down: piano sits around C3-C4
+    prog = LOFI_PROGRESSIONS[seed % len(LOFI_PROGRESSIONS)]
+    beat = slot / 4
+    swing = beat * 0.08
+    total = hook + count * slot + outro
+    mix = Mix(total + 0.5)
+    k, rng_snare = soft_kick(), rng
+
+    def chord(bar):
+        root, tones = prog[bar % len(prog)]
+        return key + 12 + root, [key + 12 + root + x for x in tones]
+
+    def play_chord(at, bar, length, gain=1.0):
+        _, notes = chord(bar)
+        for j, m in enumerate(notes):
+            mix.add(at + j * 0.012, epiano(hz(m), length), gain, -0.3 + 0.6 * j / max(1, len(notes) - 1))
+
+    # Hook: chords only, gentle.
+    bars_in_hook = max(1, round(hook / slot))
+    for b in range(bars_in_hook):
+        play_chord(b * slot, b, slot + 0.3, 0.9)
+
+    list_end = hook + count * slot
+    melody_steps = [0, 2, 4, 2, 3, 1, 4, 2]
+    for bar in range(count):
+        t0 = hook + bar * slot
+        root, notes = chord(bar)
+        play_chord(t0, bar, slot * 0.98)
+        # Swung boom-bap.
+        for b in range(4):
+            at = t0 + b * beat
+            if b in (0, 2):
+                mix.add(at, k, 0.85)
+            if b == 2 and bar % 2:
+                mix.add(at + beat / 2 + swing, k, 0.5)
+            if b in (1, 3):
+                mix.add(at, soft_snare(rng_snare), 0.8)
+            for h in range(2):
+                hat_at = at + h * beat / 2 + (swing if h else 0)
+                mix.add(hat_at, hat(rng, False), 0.22 if h else 0.3, 0.25)
+        # Sub bass on the root, following the kick.
+        mix.add(t0, bass_note(hz(root - 12), beat * 1.8), 0.7)
+        mix.add(t0 + 2 * beat, bass_note(hz(root - 12), beat * 1.5), 0.6)
+        # A short melodic phrase every other bar keeps it musical without stealing attention.
+        if bar % 2 == 1:
+            for s in range(4):
+                m = notes[melody_steps[(bar + s) % len(melody_steps)] % len(notes)] + 12
+                mix.add(t0 + s * beat + (swing if s % 2 else 0), epiano(hz(m), beat * 1.2), 0.55, 0.15)
+
+    # Outro: drums out, long chord, one gentle arpeggio.
+    _, notes = chord(0)
+    for j, m in enumerate(notes):
+        mix.add(list_end + j * 0.03, epiano(hz(m), outro + 0.4), 1.1)
+    for s, m in enumerate(notes + [notes[0] + 12]):
+        mix.add(list_end + 0.6 + s * beat * 0.5, epiano(hz(m + 12), 1.2), 0.4 * (1 - s / 8))
+
+    mix.add(0, vinyl(rng, total + 0.5), 0.5)
+    out = np.stack([mix.l, mix.r], axis=1)[: int(total * SR)]
+    # Warm it up: roll off the top end, gentle saturation.
+    out = np.stack([fft_filter(out[:, c], high=7000) for c in range(2)], axis=1)
+    fade = int(0.8 * SR)
+    out[-fade:] *= np.linspace(1, 0, fade)[:, None]
+    out = np.tanh(out / (np.max(np.abs(out)) + 1e-9) * 1.2) * 0.9
+    return out
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--hook", type=float, required=True)
@@ -228,9 +342,10 @@ def main():
     p.add_argument("--count", type=int, required=True)
     p.add_argument("--outro", type=float, required=True)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--style", choices=["drive", "lofi"], default="drive")
     p.add_argument("out")
     a = p.parse_args()
-    audio = build(a.hook, a.slot, a.count, a.outro, a.seed)
+    audio = (build_lofi if a.style == "lofi" else build)(a.hook, a.slot, a.count, a.outro, a.seed)
     pcm = (np.clip(audio, -1, 1) * 32767).astype("<i2")
     with wave.open(a.out, "wb") as w:
         w.setnchannels(2)

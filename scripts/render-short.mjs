@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Turns a list or starting-XI post in content/posts/ into a vertical MP4 for Reels and Shorts.
+ * Turns a list, starting-XI, tip or poll post in content/posts/ into a vertical MP4 for Reels and Shorts.
  *
  *   node scripts/render-short.mjs 2026-12-21-meydan-okumalar
  *   node scripts/render-short.mjs 2026-12-21 --url http://localhost:3000   # reuse a running server
@@ -67,6 +67,30 @@ function encoder(target, music) {
   return { stdin: ffmpeg.stdin, done };
 }
 
+/** Which /short video a post template becomes. */
+function videoKind(template) {
+  if (["lineup", "nations-lineup"].includes(template)) return "lineup";
+  if (["tip", "poll"].includes(template)) return "steps";
+  return "list";
+}
+
+/** The video's data: card text from the post, hook and question text from `post.short`. */
+function videoData(post) {
+  const { data } = post;
+  switch (videoKind(post.template)) {
+    case "lineup":
+      return { ...data, ...post.short };
+    case "steps":
+      return post.template === "tip"
+        ? { tag: data.tag, title: data.title, subtitle: data.intro, unit: "adım", slotMs: 3000,
+            cards: data.steps.map((step, i) => ({ mark: String(i + 1), title: step })), ...post.short }
+        : { tag: data.tag, title: data.question, subtitle: data.intro, unit: "seçenek", slotMs: 2400,
+            cards: data.options.map((o, i) => ({ mark: "ABCDEF"[i], title: o.label, detail: o.detail })), ...post.short };
+    default:
+      return { tag: data.tag, title: data.title, subtitle: data.subtitle, items: data.items, ...post.short };
+  }
+}
+
 const files = (await readdir(postsDir))
   .filter((f) => f.endsWith(".json"))
   .filter((f) => filters.length === 0 || filters.some((x) => f.includes(x)))
@@ -91,15 +115,7 @@ try {
   await waitForServer(`${baseUrl}/short`);
   const browser = await chromium.launch();
   for (const { slug, post } of shorts) {
-    const lineup = ["lineup", "nations-lineup"].includes(post.template);
-    const short = {
-      kind: lineup ? "lineup" : "list",
-      brand: { ...sharedBrand, ...post.brand },
-      // Lineup videos take the whole team from the post; list videos take the items.
-      data: lineup
-        ? { ...post.data, ...post.short }
-        : { tag: post.data.tag, title: post.data.title, subtitle: post.data.subtitle, items: post.data.items, ...post.short },
-    };
+    const short = { kind: videoKind(post.template), brand: { ...sharedBrand, ...post.brand }, data: videoData(post) };
     const context = await browser.newContext({ viewport: { width: 1200, height: 2000 }, deviceScaleFactor: 1 });
     await context.addInitScript((value) => window.localStorage.setItem("fm-render-short", value), JSON.stringify(short));
     const page = await context.newPage();
@@ -120,7 +136,9 @@ try {
       "-I", path.join(root, "scripts", "short-music.py"),
       "--hook", String(timeline.hook), "--slot", String(timeline.slot),
       "--count", String(timeline.count), "--outro", String(timeline.outro),
-      "--seed", String(seed), music,
+      "--seed", String(seed),
+      "--style", post.short.music ?? (videoKind(post.template) === "steps" ? "lofi" : "drive"),
+      music,
     ]);
     const { stdin, done } = encoder(target, music);
     const frame = page.locator("[data-short-frame]");

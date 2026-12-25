@@ -1,7 +1,10 @@
 {
   "date": "2026-12-28",
   "template": "poll",
-  "formats": ["ig-portrait", "x-landscape"],
+  "formats": [
+    "ig-portrait",
+    "x-landscape"
+  ],
   "caption": {
     "instagram": "Yeni kulübe geldin, yönetim hedefini söyledi. İlk sezon neye odaklanırsın? 🎯\n\nHer seçimin bir bedeli var: kupa için harcanan para gençlerden, gençlere verilen forma sonuçlardan gider.\n\nSeçimini ve nedenini yorumlara yaz.\n\n#footballmanager #fm #fmtürkiye #fmkariyer",
     "x": "Yeni kulübe geldin, yönetim hedefini söyledi. İlk sezon neye odaklanırsın? 🎯\n\nA, B, C ya da D? Nedenini de yaz.\n\n#FM #FootballManager"
@@ -11,11 +14,34 @@
     "question": "İlk sezon önceliğin ne?",
     "intro": "Yeni kulüp, ilk sezon. Hepsini birden yapamazsın; birini seç.",
     "options": [
-      { "label": "Hemen kupa", "nation": "", "detail": "Hazır oyuncuya harca" },
-      { "label": "Gençlere forma", "nation": "", "detail": "Bugün sabret, yarın kazan" },
-      { "label": "Kadroyu temizle", "nation": "", "detail": "Fazla maaşları at" },
-      { "label": "Taktiği oturt", "nation": "", "detail": "Önce sistem, transfer sonra" }
+      {
+        "label": "Hemen kupa",
+        "nation": "",
+        "detail": "Hazır oyuncuya harca"
+      },
+      {
+        "label": "Gençlere forma",
+        "nation": "",
+        "detail": "Bugün sabret, yarın kazan"
+      },
+      {
+        "label": "Kadroyu temizle",
+        "nation": "",
+        "detail": "Fazla maaşları at"
+      },
+      {
+        "label": "Taktiği oturt",
+        "nation": "",
+        "detail": "Önce sistem, transfer sonra"
+      }
     ],
     "cta": "Cevabını yorumlara yaz"
+  },
+  "short": {
+    "teaser": "Hepsini birden yapamazsın 👀",
+    "pickPrompt": "Seçimini aklında tut",
+    "outroTitle": "Sen hangisini seçtin?",
+    "outroLine": "A, B, C ya da D? Nedenini de yaz; en çok hangisi çıkacak merak ediyoruz.",
+    "outroCta": "Harfini yaz 👇"
   }
 }

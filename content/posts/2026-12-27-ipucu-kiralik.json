@@ -1,7 +1,10 @@
 {
   "date": "2026-12-27",
   "template": "tip",
-  "formats": ["ig-portrait", "x-landscape"],
+  "formats": [
+    "ig-portrait",
+    "x-landscape"
+  ],
   "caption": {
     "instagram": "Genç oyuncunu kiralığa gönderdin, bir yıl sonra aynı oyuncu geri geldi mi? 🔁\n\nKiralık, doğru kurulursa gelişimin en hızlı yolu; yanlış kurulursa kayıp bir sezon. Göndermeden önce bu 5 şeye bak. Kaydet, yaz penceresinde işine yarar.\n\nSenin kiralıkta patlayan bir gencin oldu mu? Yorumlara yaz.\n\n#footballmanager #fm #fmtürkiye #fmipucu",
     "x": "Genç oyuncunu kiralığa gönderdin, aynı oyuncu geri mi döndü? 🔁\n\nKiralığa göndermeden önce bakman gereken 5 şey 👇\n\nSenin kiralıkta patlayan bir gencin oldu mu?\n\n#FM #FootballManager"
@@ -17,5 +20,12 @@
       "Antrenman tesisleri iyi olan kulübü tercih et.",
       "Raporları takip et; oynamıyorsa geri çağırmaktan çekinme."
     ]
+  },
+  "short": {
+    "teaser": "5. madde çoğu zaman unutuluyor 👀",
+    "pickPrompt": "Hangisini hep atlıyorsun? Aklında tut",
+    "outroTitle": "Kiralıkta patlayan gencin kim?",
+    "outroLine": "Adını ve hangi kulübe gönderdiğini yaz; en iyi kiralık hikâyesi kimde?",
+    "outroCta": "Yorumlara yaz 👇"
   }
 }
