@@ -24,11 +24,29 @@ Posts for the Sinyor Selim channel are written here, rendered to PNG and schedul
 
 - **Instagram gets a Reel, not an image.** Every post needs a `short` object (`teaser`, `pickPrompt`, `outroTitle`, `outroLine`, `outroCta`; lists also `order`) so `render-short.mjs` can make the 1080×1920 video. Supported templates: `top-list` (ranking), `lineup` / `nations-lineup` (XI on the pitch), `tip` (steps), `poll` (options). Write posts in one of these.
 - **X keeps the landscape image card** from `render-posts.mjs`. No video on X.
-- **YouTube Shorts** (channel `6b2e0e4f01be4a856cee6126`, connected 25 December): the same video asset as the Reel. Title: a short hook plus one hashtag, ≤ 100 characters; text: the Instagram caption with `#shorts` added; `metadata.youtube`: `{type: "short", title, categoryId: "20"}` (Gaming). Record its id as `youtube` in schedule.json. The 27 and 28 December posts were scheduled before YouTube had room: add their Shorts on the runs where the limit allows.
-- Music is synthesised by `scripts/short-music.py` and owned by the channel (nothing sampled). Lists and XIs use the punchy `drive` style, tips and polls the calmer `lofi` style; `short.music` overrides.
+- **YouTube Shorts** (channel `6b2e0e4f01be4a856cee6126`, connected 25 December): the same video asset as the Reel. Title and text: see the format section above; `metadata.youtube`: `{type: "short", title, categoryId: "20"}` (Gaming). Record its id as `youtube` in schedule.json. The 27 and 28 December posts were scheduled before YouTube had room: add their Shorts on the runs where the limit allows.
+- Music: licensed tracks in `content/music/` (listed in `library.json` with source and license) are used first, picked by mood (`drive` for lists and XIs, `lofi` for tips and polls) and by the post's day; `short.track` names one track, `short.music: "synth"` forces the synthesised track. With no fitting track, `scripts/short-music.py` synthesises one (owned by the channel). When the render prints `Açıklamaya ekle:`, put that credit line in the Instagram and YouTube text.
 - Before uploading, look at four frames of the video (hook, first card, full list, question): no clipped text.
 - Instagram reel: upload the MP4, `metadata.instagram = {type: "reel", shouldShareToFeed: true}`, video `thumbnailOffset` 1300 (the hook title).
 - The free Buffer plan holds 10 scheduled posts. With two channels keep today + 3 days (8). Once YouTube is connected (three channels) keep today + 2 days (9).
+
+## One format for every Reel and Short (owner's decision, 25 December)
+
+The channel grows on consistency: a viewer should recognise the video in the feed before reading it. Every video follows the same pattern.
+
+- **Series.** Each post belongs to one series, and its `tag` is the series name, always spelled the same: `FM İpucu` (tip), `Anket` (poll), `İlk 11` (lineups), `Wonderkid` (theFMU player lists), `Liste` (other rankings).
+- **Cover.** The first frame is the cover: the hook title is on screen from frame 0, 2–5 words, in capitals (the template does this), with the series pill top right. Instagram's cover is set with `thumbnailOffset: 1300` (title plus teaser).
+- **Instagram / YouTube description**, in this order:
+  1. Hook: one line, a question or a sharp claim, one emoji.
+  2. Value: one or two short sentences on what the video gives the viewer.
+  3. Source line when the post uses data (`Veri: theFMU`) and a music credit if the track asks for one.
+  4. Comment question ending with `Yorumlara yaz 👇`.
+  5. Hashtags, a fixed set plus one topic tag:
+     - Instagram: `#footballmanager #fm #fmtürkiye #sinyorselim` + one of `#fmipucu #fmanket #ilk11 #wonderkid #fmliste`.
+     - YouTube: the same five, then `#shorts`.
+- **YouTube title:** `<hook in 3–6 words> <one emoji> | <series>`, max 60 characters, e.g. `Kiralığı boşa harcama 🔁 | FM İpucu`. No hashtags in the title.
+- **X:** unchanged, the image card with `#FM #FootballManager`.
+- **Time:** every channel at the same slot (17:00 since the test).
 
 ## Scheduling
 

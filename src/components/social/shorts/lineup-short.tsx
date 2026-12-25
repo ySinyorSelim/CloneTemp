@@ -79,7 +79,8 @@ export function LineupShort({ data, brand, t }: { data: LineupShortData; brand: 
   const listEnd = HOOK + slots * SLOT;
   const duration = listEnd + OUTRO;
 
-  const hookIn = easeOut(progress(t, 150, 650));
+  // The hook title is on screen from the first frame: that frame is the cover in the Shorts feed.
+  const hookIn = 1;
   const hookOut = easeIn(progress(t, HOOK - 450, 400));
   const teaserIn = easeOut(progress(t, 700, 450));
   const bodyIn = easeOut(progress(t, HOOK - 150, 450));

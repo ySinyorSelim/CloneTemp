@@ -91,6 +91,21 @@ function videoData(post) {
   }
 }
 
+/** A licensed track from content/music/library.json for this video, or null to keep the synthesised one. */
+async function pickTrack(post, kind, seed) {
+  const library = await readFile(path.join(root, "content", "music", "library.json"), "utf8").then(JSON.parse, () => ({ tracks: [] }));
+  const tracks = library.tracks ?? [];
+  if (post.short.track) {
+    const named = tracks.find((t) => t.file === post.short.track);
+    if (!named) throw new Error(`content/music/library.json içinde ${post.short.track} yok.`);
+    return named;
+  }
+  if (post.short.music === "synth") return null;
+  const mood = post.short.music ?? (kind === "steps" ? "lofi" : "drive");
+  const fitting = tracks.filter((t) => (t.mood ?? []).includes(mood));
+  return fitting.length ? fitting[seed % fitting.length] : null;
+}
+
 const files = (await readdir(postsDir))
   .filter((f) => f.endsWith(".json"))
   .filter((f) => filters.length === 0 || filters.some((x) => f.includes(x)))
@@ -137,9 +152,20 @@ try {
       "--hook", String(timeline.hook), "--slot", String(timeline.slot),
       "--count", String(timeline.count), "--outro", String(timeline.outro),
       "--seed", String(seed),
-      "--style", post.short.music ?? (videoKind(post.template) === "steps" ? "lofi" : "drive"),
+      "--style", post.short.music === "lofi" || (!post.short.music && videoKind(post.template) === "steps") ? "lofi" : "drive",
       music,
     ]);
+    const track = await pickTrack(post, videoKind(post.template), seed);
+    if (track) {
+      // A licensed track from content/music replaces the synthesised one: trimmed, faded out at the end.
+      const seconds = duration / 1000;
+      execFileSync("ffmpeg", [
+        "-y", "-loglevel", "error", "-ss", String(track.start ?? 0), "-i", path.join(root, "content", "music", track.file),
+        "-t", String(seconds), "-af", `afade=t=in:d=0.2,afade=t=out:st=${Math.max(0, seconds - 1.5)}:d=1.5`,
+        "-ar", "44100", "-ac", "2", music,
+      ]);
+      console.log(`\n♪ ${track.title} — ${track.artist} (${track.license})${track.credit ? `\n  Açıklamaya ekle: ${track.credit}` : ""}`);
+    }
     const { stdin, done } = encoder(target, music);
     const frame = page.locator("[data-short-frame]");
 

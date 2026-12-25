@@ -55,7 +55,8 @@ export function StepsShort({ data, brand, t }: { data: StepsShortData; brand: Br
   const longestWord = Math.max(...data.title.split(/\s+/).map((w) => w.length), 1);
   const hookSize = longestWord <= 9 ? "text-[112px]" : longestWord <= 12 ? "text-[92px]" : "text-[78px]";
 
-  const hookIn = easeOut(progress(t, 150, 650));
+  // The hook title is on screen from the first frame: that frame is the cover in the Shorts feed.
+  const hookIn = 1;
   const hookOut = easeIn(progress(t, HOOK - 450, 400));
   const teaserIn = easeOut(progress(t, 700, 450));
   const bodyIn = easeOut(progress(t, HOOK - 150, 450));

@@ -56,7 +56,8 @@ export function ListShort({ data, brand, t }: { data: ListShortData; brand: Bran
   const duration = listEnd + OUTRO;
 
   // Hook: big title in, then out.
-  const hookIn = easeOut(progress(t, 150, 650));
+  // The hook title is on screen from the first frame: that frame is the cover in the Shorts feed.
+  const hookIn = 1;
   const hookOut = easeIn(progress(t, HOOK - 450, 400));
   const teaserIn = easeOut(progress(t, 700, 450));
   // Compact header and list area.
