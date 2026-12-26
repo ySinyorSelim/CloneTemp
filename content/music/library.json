@@ -1,0 +1,4 @@
+{
+  "_readme": "Licensed background tracks for the vertical videos. Put the audio file next to this file and add an entry. `mood` is drive (lists, XIs) or lofi (tips, polls). `start` skips an intro, in seconds. `credit` is added to the caption when the license asks for attribution; leave it empty for tracks that need none. Only add tracks whose license allows use on Instagram and YouTube; keep `source` so a Content ID claim can be disputed.",
+  "tracks": []
+}

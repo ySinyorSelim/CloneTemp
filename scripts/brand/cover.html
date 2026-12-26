@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kapak</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Inter:wght@500;600&display=block">
+<style>
+  :root { --bg:#120d0a; --surface:#1e1611; --text:#f8f0e6; --muted:#ad9a8a; --accent:#f2a93b; }
+  * { margin:0; box-sizing:border-box; }
+  html, body { background:var(--bg); }
+  .cover { position:relative; overflow:hidden; background:
+      radial-gradient(60% 90% at 78% 40%, rgb(242 169 59 / .22), transparent 70%),
+      radial-gradient(50% 70% at 8% 110%, rgb(176 110 70 / .25), transparent 70%),
+      var(--bg); color:var(--text); font-family:Inter, sans-serif; }
+  .grid { position:absolute; inset:0; background-image:
+      linear-gradient(rgb(255 236 214 / .045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 236 214 / .045) 1px, transparent 1px);
+      background-size:var(--cell) var(--cell);
+      mask-image:radial-gradient(70% 80% at 70% 45%, #000, transparent 85%); }
+  svg.pitch { position:absolute; overflow:visible; }
+  svg.pitch .l { fill:none; stroke:rgb(242 169 59 / .3); stroke-width:2; vector-effect:non-scaling-stroke; }
+  svg.pitch circle.p { fill:rgb(242 169 59 / .55); }
+  .safe { position:absolute; display:flex; align-items:center; justify-content:space-between; }
+  .name { font-family:Archivo, sans-serif; font-stretch:125%; font-weight:800; text-transform:uppercase; letter-spacing:-.02em; line-height:.92; }
+  .name span { color:var(--accent); }
+  .kicker { display:flex; align-items:center; gap:.6em; color:var(--accent); font-weight:600; letter-spacing:.28em; text-transform:uppercase; }
+  .kicker i { display:block; width:2.4em; height:.18em; border-radius:9px; background:var(--accent); }
+  .tag { color:var(--muted); font-weight:500; }
+</style>
+</head>
+<body>
+<div id="cover" class="cover"></div>
+<script>
+  // ?w=2560&h=1440&sx=507&sy=508&sw=1546&sh=423 : canvas size and the safe area every device shows.
+  const q = new URLSearchParams(location.search);
+  const n = (k) => Number(q.get(k));
+  const [w, h, sx, sy, sw, sh] = ["w", "h", "sx", "sy", "sw", "sh"].map(n);
+  const s = sh / 423; // type scale follows the safe-area height
+  const el = document.getElementById("cover");
+  Object.assign(el.style, { width: w + "px", height: h + "px" });
+  el.style.setProperty("--cell", Math.round(64 * s) + "px");
+  el.style.setProperty("--gap", Math.round(14 * s) + "px");
+  // A thin pitch on the right with a 4-3-3 in dots: decoration, so it may run past the safe area.
+  const ph = h * 0.84, pw = ph * 105 / 68;
+  const px = sx + sw - pw * 0.42, py = (h - ph) / 2;
+  const team = [[8, 34], [24, 10], [22, 26], [22, 42], [24, 58], [44, 18], [40, 34], [44, 50], [66, 14], [70, 34], [66, 54]];
+  el.innerHTML = `
+    <div class="grid"></div>
+    <svg class="pitch" viewBox="0 0 105 68" preserveAspectRatio="none" style="width:${pw}px;height:${ph}px;left:${px}px;top:${py}px">
+      <rect class="l" x="0" y="0" width="105" height="68"/><line class="l" x1="52.5" y1="0" x2="52.5" y2="68"/>
+      <ellipse class="l" cx="52.5" cy="34" rx="9.15" ry="9.15"/>
+      <rect class="l" x="0" y="13.85" width="16.5" height="40.3"/><rect class="l" x="0" y="24.85" width="5.5" height="18.3"/>
+      <rect class="l" x="88.5" y="13.85" width="16.5" height="40.3"/><rect class="l" x="99.5" y="24.85" width="5.5" height="18.3"/>
+      ${team.map(([x, y]) => `<circle class="p" cx="${x}" cy="${y}" r="1.6"/>`).join("")}
+    </svg>
+    <div class="safe" style="left:${sx}px;top:${sy}px;width:${sw}px;height:${sh}px">
+      <div>
+        <p class="kicker" style="font-size:${22 * s}px"><i></i>Football Manager</p>
+        <h1 class="name" style="font-size:${118 * s}px;margin-top:${18 * s}px">Sinyor<br><span>Selim</span></h1>
+        <p class="tag" style="font-size:${30 * s}px;margin-top:${22 * s}px">Rehberler · Araçlar · Kariyer</p>
+      </div>
+    </div>`;
+  document.fonts.ready.then(() => document.body.setAttribute("data-ready", ""));
+</script>
+</body>
+</html>

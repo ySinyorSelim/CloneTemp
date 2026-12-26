@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-21",
+  "template": "top-list",
+  "formats": [
+    "ig-portrait",
+    "x-landscape"
+  ],
+  "caption": {
+    "instagram": "Kariyerin sıradanlaştı mı? Biraz zorlaşmanın vakti. 🔥\n\nDenemen gereken 8 meydan okuma, kolaydan zora doğru. Zorluklar bizim görüşümüz, sen farklı düşünebilirsin.\n\nSen hangisini denedin, hangisi listede yok? Yorumlara yaz.\n\n#footballmanager #fm #fmtürkiye #fmkariyer",
+    "x": "Kariyerin sıradanlaştı mı? Biraz zorlaşmanın vakti. 🔥\n\nDenemen gereken 8 meydan okuma, kolaydan zora 👇\n\nSen hangisini denedin, hangisi listede yok?\n\n#FM #FootballManager"
+  },
+  "data": {
+    "tag": "Meydan Okuma",
+    "title": "Denemen gereken 8 meydan okuma",
+    "subtitle": "Kolaydan zora · Zorluk bizim görüşümüz",
+    "valueLabel": "Zorluk",
+    "items": [
+      {
+        "name": "Tek diziliş",
+        "nation": "",
+        "photo": "",
+        "detail": "Kariyer boyunca formasyon değişmez",
+        "value": "★★"
+      },
+      {
+        "name": "Yıldızını sat",
+        "nation": "",
+        "photo": "",
+        "detail": "Her yaz en iyi oyuncunu satarsın",
+        "value": "★★★"
+      },
+      {
+        "name": "İşsiz başla",
+        "nation": "",
+        "photo": "",
+        "detail": "Kulüpsüz menajer olarak ilk işini bul",
+        "value": "★★★"
+      },
+      {
+        "name": "Gençlik devrimi",
+        "nation": "",
+        "photo": "",
+        "detail": "İlk 11'de 21 yaş üstü oyuncu yok",
+        "value": "★★★½"
+      },
+      {
+        "name": "Bonservis yok",
+        "nation": "",
+        "photo": "",
+        "detail": "Sadece serbest oyuncu ve kiralık",
+        "value": "★★★★"
+      },
+      {
+        "name": "En alttan zirveye",
+        "nation": "",
+        "photo": "",
+        "detail": "En alt ligden birinci lige çık",
+        "value": "★★★★"
+      },
+      {
+        "name": "Kıta turu",
+        "nation": "",
+        "photo": "",
+        "detail": "Beş kıtada lig şampiyonluğu kazan",
+        "value": "★★★★★"
+      },
+      {
+        "name": "Hepsi bir arada",
+        "nation": "",
+        "photo": "",
+        "detail": "En alttan başla, bonservis ödeme",
+        "value": "★★★★★"
+      }
+    ]
+  },
+  "short": {
+    "order": "ascending",
+    "teaser": "Sona doğru zorlaşıyor 👀",
+    "pickPrompt": "Denediğin meydan okumanın numarasını aklında tut",
+    "outroTitle": "Sıralamaya katılıyor musun?",
+    "outroLine": "Hangisi yanlış yerde? Yoksa listede olmayan bir meydan okuma mı var?",
+    "outroCta": "1–8 arası numara yaz 👇"
+  }
+}

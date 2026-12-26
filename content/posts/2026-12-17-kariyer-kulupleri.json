@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-17",
+  "template": "top-list",
+  "formats": ["ig-portrait", "x-landscape"],
+  "caption": {
+    "instagram": "Yeni kayıt açacaksın ama takım seçemiyor musun? 🤔\n\nHer biri ayrı bir hikâye anlatan 8 kulüp, zorluk derecesiyle birlikte.\n\nKaydet, bir sonraki kariyerinde lazım olacak. Listeye senin eklemek istediğin kulüp hangisi?\n\n#footballmanager #fm #fmtürkiye #fmkariyer",
+    "x": "Yeni kayıt açacaksın ama takım seçemiyor musun?\n\nHer biri ayrı bir hikâye anlatan 8 kulüp, zorluk derecesiyle 👇\n\nListeye senin ekleyeceğin kulüp hangisi?\n\n#FM #FootballManager"
+  },
+  "data": {
+    "tag": "Kariyer Önerisi",
+    "title": "Kariyer için 8 kulüp",
+    "subtitle": "Her biri ayrı bir hikâye · Zorluk derecesiyle",
+    "valueLabel": "Zorluk",
+    "items": [
+      { "name": "Ajax", "nation": "nl", "photo": "", "detail": "Altyapıdan yıldız çıkar, Avrupa'ya dön", "value": "★★" },
+      { "name": "Athletic Bilbao", "nation": "es", "photo": "", "detail": "Sadece Basklı oyuncularla şampiyonluk", "value": "★★★" },
+      { "name": "Parma", "nation": "it", "photo": "", "detail": "90'ların efsane takımını yeniden kur", "value": "★★★" },
+      { "name": "Hamburg", "nation": "de", "photo": "", "detail": "Eski Avrupa şampiyonunu zirveye taşı", "value": "★★★" },
+      { "name": "Sunderland", "nation": "gb-eng", "photo": "", "detail": "Tutkulu tribün, büyük beklenti", "value": "★★★½" },
+      { "name": "Saint-Étienne", "nation": "fr", "photo": "", "detail": "Fransa'nın köklü devini canlandır", "value": "★★★½" },
+      { "name": "Deportivo La Coruña", "nation": "es", "photo": "", "detail": "Süper Depor günlerine geri dön", "value": "★★★★" },
+      { "name": "Altınordu", "nation": "tr", "photo": "", "detail": "Transfer yok, sadece altyapı", "value": "★★★★★" }
+    ]
+  }
+}

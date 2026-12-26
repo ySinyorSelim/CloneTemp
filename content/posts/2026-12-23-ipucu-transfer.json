@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-23",
+  "template": "tip",
+  "formats": ["ig-portrait", "x-landscape"],
+  "caption": {
+    "instagram": "Transfer bütçen bir yaz bitiyor mu? 💸\n\nSorun çoğu zaman paranın azlığı değil, nasıl harcandığı. Transferde para kaybetmemek için 5 adım. Kaydet, bir sonraki pencerede lazım olacak.\n\nSen en iyi kelepirini kimden yaptın? Yorumlara yaz.\n\n#footballmanager #fm #fmtürkiye #fmtransfer",
+    "x": "Transfer bütçen bir yaz bitiyor mu? 💸\n\nSorun çoğu zaman paranın azlığı değil, nasıl harcandığı. Para kaybetmemek için 5 adım 👇\n\nSen en iyi kelepirini kimden yaptın?\n\n#FM #FootballManager"
+  },
+  "data": {
+    "tag": "FM İpucu",
+    "title": "Transferde para kaybetme",
+    "intro": "Bütçe hızlı biter. Doğru oyuncuyu doğru şartlarla almak, çok para harcamaktan daha önemli.",
+    "steps": [
+      "Teklif vermeden önce tam scout raporu al; eksik bilgiyle imza atma.",
+      "Maaşa bak: ucuz bonservis pahalı bir maaşla gelebilir.",
+      "Sözleşmesi bitmek üzere olanları takip et; serbest kalan bedava gelir.",
+      "Bonservisi taksitlere böl, peşin parayı başka transfere sakla.",
+      "Yer açmadan alma; forma bulamayan oyuncu mutsuz olur."
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-19",
+  "template": "poll",
+  "formats": [
+    "ig-portrait",
+    "x-landscape"
+  ],
+  "caption": {
+    "instagram": "Yeni bir kariyere başlasan hangisini seçerdin? 🗳️\n\nDört kulüp, dört ayrı hikâye.\n\nCevabını yorumlara yaz, nedenini de ekle.\n\n#footballmanager #fm #fmtürkiye #fmkariyer",
+    "x": "Yeni bir kariyere başlasan hangisini seçerdin? 🗳️\n\nDört kulüp, dört ayrı hikâye.\n\nHangisi, neden?\n\n#FM #FootballManager"
+  },
+  "data": {
+    "tag": "Anket",
+    "question": "Yeni kariyere nerede başlardın?",
+    "intro": "Dört kulüp, dört ayrı hikâye. Seçimini yap, nedenini yaz.",
+    "options": [
+      {
+        "label": "Altınordu",
+        "nation": "tr",
+        "detail": "Sadece altyapı oyuncularıyla"
+      },
+      {
+        "label": "Athletic Bilbao",
+        "nation": "es",
+        "detail": "Sadece Basklı oyuncularla"
+      },
+      {
+        "label": "Parma",
+        "nation": "it",
+        "detail": "90'ların ruhunu geri getir"
+      },
+      {
+        "label": "Hamburg",
+        "nation": "de",
+        "detail": "Eski devi zirveye taşı"
+      }
+    ],
+    "cta": "Cevabını yorumlara yaz"
+  }
+}

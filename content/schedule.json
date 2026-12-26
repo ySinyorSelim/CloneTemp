@@ -1,0 +1,184 @@
+{
+  "timezone": "Europe/Istanbul",
+  "slots": [
+    "17:00"
+  ],
+  "experiment": {
+    "started": "2026-12-17",
+    "review": "2026-12-24 morning run",
+    "decideAfter": "2026-12-24",
+    "results": [
+      {
+        "slot": "17:00",
+        "posts": [
+          "2026-12-17",
+          "2026-12-21"
+        ],
+        "xImpressions": [
+          2625,
+          1255
+        ],
+        "igReach": [
+          206,
+          112
+        ],
+        "avgXImpressions": 1940,
+        "avgIgReach": 159
+      },
+      {
+        "slot": "20:00",
+        "posts": [
+          "2026-12-18",
+          "2026-12-22"
+        ],
+        "xImpressions": [
+          3327,
+          899
+        ],
+        "igReach": [
+          116,
+          55
+        ],
+        "avgXImpressions": 2113,
+        "avgIgReach": 86
+      },
+      {
+        "slot": "18:00",
+        "posts": [
+          "2026-12-20"
+        ],
+        "xImpressions": [
+          1281
+        ],
+        "igReach": [
+          101
+        ],
+        "avgXImpressions": 1281,
+        "avgIgReach": 101
+      },
+      {
+        "slot": "12:30",
+        "posts": [
+          "2026-12-19",
+          "2026-12-23"
+        ],
+        "xImpressions": [
+          931,
+          499
+        ],
+        "igReach": [
+          71,
+          93
+        ],
+        "avgXImpressions": 715,
+        "avgIgReach": 82,
+        "note": "23 Aralık verisi yayından ~21 saat sonra okundu"
+      }
+    ],
+    "decision": {
+      "date": "2026-12-24",
+      "slot": "17:00",
+      "why": "Instagram erişiminde açık ara en iyi (ort. 159, diğerleri 82–101); X'te 20:00 ile başa baş (1940 / 2113). Az örnek: içerik konusu da etkiliyor, aylık kontrolle izlenecek.",
+      "nextCheck": "2027-01-24"
+    }
+  },
+  "posts": [
+    {
+      "date": "2026-12-17",
+      "post": "2026-12-17-kariyer-kulupleri",
+      "slot": "17:00",
+      "instagram": "6b23944d7f34d5a51fe46e4e",
+      "x": "6b23944ff2e4ce8c6e6c3307"
+    },
+    {
+      "date": "2026-12-18",
+      "post": "2026-12-18-ipucu-genc-gelisim",
+      "slot": "20:00",
+      "instagram": "6b2391d17f34d5a51fe3baf4",
+      "x": "6b2391d5f2e4ce8c6e6b5d70"
+    },
+    {
+      "date": "2026-12-19",
+      "post": "2026-12-19-anket-yeni-kariyer",
+      "slot": "12:30",
+      "instagram": "6b2391dcdf101201b0e050d0",
+      "x": "6b2391dedf101201b0e050db"
+    },
+    {
+      "date": "2026-12-20",
+      "post": "2026-12-20-dunya-karmasi",
+      "slot": "18:00",
+      "instagram": "6b2391e07f34d5a51fe3c7f0",
+      "x": "6b2391e3f2e4ce8c6e6b66e6"
+    },
+    {
+      "date": "2026-12-21",
+      "post": "2026-12-21-meydan-okumalar",
+      "slot": "17:00",
+      "instagram": "6b2532d318f908a548d67637",
+      "x": "6b2532db170ef80f0f2438ca"
+    },
+    {
+      "date": "2026-12-22",
+      "post": "2026-12-22-duyuru-soru-cevap",
+      "slot": "20:00",
+      "instagram": "6b262196a35e6e409da4afa2",
+      "x": "6b2621a54d1fecd24a8dd89d"
+    },
+    {
+      "date": "2026-12-23",
+      "post": "2026-12-23-ipucu-transfer",
+      "slot": "12:30",
+      "instagram": "6b2771a98853afb10b0fcc94",
+      "x": "6b2771abc7a6e541bd148c88"
+    },
+    {
+      "date": "2026-12-24",
+      "post": "2026-12-24-anket-dizilis",
+      "slot": "17:00",
+      "instagram": "6b28c35d544619e160655dbb",
+      "x": "6b28c35f69ca630ae2798bf4"
+    },
+    {
+      "date": "2026-12-25",
+      "post": "2026-12-25-turk-efsaneler-11",
+      "slot": "17:00",
+      "instagram": "6b2a14a4b3fbd43a63bb0dd7",
+      "x": "6b2a14a78ce2727aa126d885",
+      "youtube": "6b2e0e961444d0e1aa2dd61a",
+      "instagramType": "reel"
+    },
+    {
+      "date": "2026-12-26",
+      "post": "2026-12-26-turk-wonderkidler",
+      "slot": "17:00",
+      "instagram": "6b2b6e4d0e2d6912ecdc7d24",
+      "x": "6b2b6e660e2d6912ecdc8860",
+      "youtube": "6b2e0e9820526577bb3ae9e4",
+      "instagramType": "reel"
+    },
+    {
+      "date": "2026-12-27",
+      "post": "2026-12-27-ipucu-kiralik",
+      "slot": "17:00",
+      "instagram": "6b2cb819cf4001168b5ac5bc",
+      "x": "6b2cb81c2880381f193a3b44",
+      "instagramType": "reel",
+      "youtube": "6b2f613db240e18b87d1d146"
+    },
+    {
+      "date": "2026-12-28",
+      "post": "2026-12-28-anket-ilk-sezon",
+      "slot": "17:00",
+      "instagram": "6b2e0bd820526577bb3a174b",
+      "x": "6b2e0be22b0a871074b37d6b",
+      "instagramType": "reel",
+      "youtube": "6b2f61816a8dfd2bf719043c"
+    }
+  ],
+  "channels": {
+    "instagram": "6b238f08b77058c040f6a54d",
+    "x": "6b238f42b77058c040f6a713",
+    "youtube": "6b2e0e4f01be4a856cee6126"
+  }
+}
