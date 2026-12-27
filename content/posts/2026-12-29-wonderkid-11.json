@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-29",
+  "template": "nations-lineup",
+  "formats": ["ig-portrait", "x-landscape"],
+  "caption": {
+    "instagram": "Oyunun en yüksek potansiyelli gençleriyle bir ilk 11 kurduk 🌍\n\nHer mevkiye potansiyel yıldızı en yüksek wonderkid'i koyduk, 4-3-3'te tek tek sahaya diziliyorlar. Ortalama yaş 18,3.\n\nVeri: theFMU\n\nKimi çıkarır, yerine kimi koyardın? Yorumlara yaz 👇\n\n#footballmanager #fm #fmtürkiye #sinyorselim #wonderkid",
+    "youtubeTitle": "Wonderkid'lerden ilk 11 🌍 | İlk 11",
+    "x": "Oyunun en yüksek potansiyelli gençlerinden bir ilk 11 🌍\n\nHer mevkide potansiyel yıldızı en yüksek wonderkid. Ortalama yaş 18,3. Veri: theFMU\n\nKimi çıkarır, yerine kimi koyardın?\n\n#FM #FootballManager"
+  },
+  "data": {
+    "tag": "İlk 11",
+    "title": "Wonderkid ilk 11'i",
+    "subtitle": "Potansiyel yıldızına göre · Veri: theFMU",
+    "teamNation": "",
+    "formation": "4-3-3",
+    "markerStyle": "flag",
+    "coachLabel": "Ortalama yaş",
+    "coach": "18,3",
+    "players": [
+      { "number": "1", "name": "Rui Araki", "nation": "jp", "rating": "4,5★", "photo": "" },
+      { "number": "3", "name": "Jorrel Hato", "nation": "nl", "rating": "4,5★", "photo": "" },
+      { "number": "4", "name": "Pau Cubarsí", "nation": "es", "rating": "4,5★", "photo": "" },
+      { "number": "5", "name": "Jérémy Jacquet", "nation": "fr", "rating": "4,5★", "photo": "" },
+      { "number": "2", "name": "Banjaqui", "nation": "pt", "rating": "4,5★", "photo": "" },
+      { "number": "6", "name": "Ayyoub Bouaddi", "nation": "ma", "rating": "5★", "photo": "" },
+      { "number": "8", "name": "Zaïre-Emery", "nation": "fr", "rating": "5★", "photo": "" },
+      { "number": "10", "name": "Max Dowman", "nation": "gb-eng", "rating": "5★", "photo": "" },
+      { "number": "11", "name": "Ouazane", "nation": "ma", "rating": "5★", "photo": "" },
+      { "number": "9", "name": "Williams-Barnett", "nation": "gb-eng", "rating": "5★", "photo": "" },
+      { "number": "7", "name": "Lamine Yamal", "nation": "es", "rating": "5★", "photo": "" }
+    ],
+    "benchLabel": "Yedekler",
+    "bench": ["Reggie Walsh", "Estêvão", "Franco Mastantuono", "Rodrigo Mora", "Arda Güler"]
+  },
+  "short": {
+    "teaser": "Ortalama yaş 18,3 👀",
+    "pickPrompt": "Kimi çıkarırdın? Aklında tut",
+    "outroTitle": "Bu 11 sahaya çıksa?",
+    "outroLine": "Kimi çıkarır, yerine kimi koyardın? Yedeklerden biri mi, listede olmayan biri mi?",
+    "outroCta": "Çıkan → giren yaz 👇"
+  }
+}
