@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-30",
+  "template": "top-list",
+  "formats": [
+    "ig-portrait",
+    "x-landscape"
+  ],
+  "caption": {
+    "instagram": "Kaleyi 10 yıl kime emanet edersin? 🧤\n\nOyunun en yüksek potansiyelli 10 genç kalecisi, 10'dan 1'e geri sayım. Potansiyel eşitse genç olan önde; oklar kiralık gittiği kulübü gösteriyor.\n\nVeri: theFMU\n\nSen kariyerinde hangi genç kaleciyi aldın? Yorumlara yaz 👇\n\n#footballmanager #fm #fmtürkiye #sinyorselim #wonderkid",
+    "youtubeTitle": "Geleceğin 10 kalecisi 🧤 | Wonderkid",
+    "x": "Kaleyi 10 yıl kime emanet edersin? 🧤\n\nOyunun en yüksek potansiyelli 10 genç kalecisi. Potansiyel eşitse genç olan önde. Veri: theFMU\n\nSen hangisini alırdın?\n\n#FM #FootballManager"
+  },
+  "data": {
+    "tag": "Wonderkid",
+    "title": "Geleceğin 10 kalecisi",
+    "subtitle": "Potansiyel yıldızına göre · Veri: theFMU",
+    "valueLabel": "Potansiyel",
+    "items": [
+      {
+        "name": "Rui Araki",
+        "nation": "jp",
+        "photo": "",
+        "detail": "Gamba Osaka · 18",
+        "value": "4,5★"
+      },
+      {
+        "name": "Quenten Attigah",
+        "nation": "nl",
+        "photo": "",
+        "detail": "AZ · 17",
+        "value": "4★"
+      },
+      {
+        "name": "Florian Hellstern",
+        "nation": "de",
+        "photo": "",
+        "detail": "Stuttgart → Greuther Fürth · 18",
+        "value": "4★"
+      },
+      {
+        "name": "João Pedro",
+        "nation": "br",
+        "photo": "",
+        "detail": "Santos · 18",
+        "value": "4★"
+      },
+      {
+        "name": "Lucca Brughmans",
+        "nation": "be",
+        "photo": "",
+        "detail": "Liverpool → Genk · 18",
+        "value": "4★"
+      },
+      {
+        "name": "Alessandro Nunziante",
+        "nation": "it",
+        "photo": "",
+        "detail": "Udinese → Arezzo · 19",
+        "value": "4★"
+      },
+      {
+        "name": "Christian Zawieschitzky",
+        "nation": "at",
+        "photo": "",
+        "detail": "Red Bull Salzburg · 19",
+        "value": "4★"
+      },
+      {
+        "name": "Dennis Seimen",
+        "nation": "de",
+        "photo": "",
+        "detail": "Stuttgart · 20",
+        "value": "4★"
+      },
+      {
+        "name": "Mike Penders",
+        "nation": "be",
+        "photo": "",
+        "detail": "Chelsea · 20",
+        "value": "4★"
+      },
+      {
+        "name": "Pierce Charles",
+        "nation": "gb-nir",
+        "photo": "",
+        "detail": "Man City → QPR · 20",
+        "value": "4★"
+      }
+    ]
+  },
+  "short": {
+    "order": "countdown",
+    "teaser": "1 numara 18 yaşında 👀",
+    "pickPrompt": "Hangisini alırdın? Aklında tut",
+    "outroTitle": "Kaleyi kime emanet edersin?",
+    "outroLine": "Kariyerinde aldığın genç kaleci listede yok mu? Adını yorumlara yaz.",
+    "outroCta": "1–10 arası numara ya da isim yaz 👇"
+  }
+}
