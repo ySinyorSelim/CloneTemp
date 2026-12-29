@@ -192,6 +192,16 @@
       "x": "6b31fe2a65381f754b8ea31c",
       "youtube": "6b31fe3331208f43e1e06d32",
       "instagramType": "reel"
+    },
+    {
+      "date": "2026-12-31",
+      "post": "2026-12-31-ipucu-ilk-gun",
+      "slot": "17:00",
+      "instagram": "6b334f6c7cf40506c87d7a10",
+      "x": "6b334f764d86a6890ec0237f",
+      "youtube": null,
+      "youtubeNote": "Buffer refused on 29 Dec: YouTube daily limit (0). Video asset 6b334f4dad5661ec9cd74360.",
+      "instagramType": "reel"
     }
   ],
   "channels": {
