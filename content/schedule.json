@@ -182,7 +182,8 @@
       "instagram": "6b30ae1f6a8dfd2bf78f2da1",
       "x": "6b30ae30c0bef71c691616bd",
       "youtube": "6b30ae3337f76de5f0cb202d",
-      "instagramType": "reel"
+      "instagramType": "reel",
+      "youtubeNote": "Not published: Buffer error 'daily posting limit' on the YouTube channel."
     },
     {
       "date": "2026-12-30",
@@ -191,7 +192,8 @@
       "instagram": "6b31fe21463a1e3678be15dd",
       "x": "6b31fe2a65381f754b8ea31c",
       "youtube": "6b31fe3331208f43e1e06d32",
-      "instagramType": "reel"
+      "instagramType": "reel",
+      "youtubeNote": "Not published: Buffer error 'daily posting limit'; post now a draft."
     },
     {
       "date": "2026-12-31",
@@ -201,7 +203,8 @@
       "x": "6b334f764d86a6890ec0237f",
       "youtube": null,
       "youtubeNote": "Buffer refused on 29 Dec: YouTube daily limit (0). Video asset 6b334f4dad5661ec9cd74360.",
-      "instagramType": "reel"
+      "instagramType": "reel",
+      "instagramNote": "Found as a draft in Buffer on 31 Dec 06:10 UTC (not moved by the routine); left untouched pending the owner."
     }
   ],
   "channels": {
