@@ -1,0 +1,48 @@
+{
+  "date": "2027-01-01",
+  "template": "poll",
+  "formats": [
+    "ig-portrait",
+    "x-landscape"
+  ],
+  "caption": {
+    "instagram": "Yeni yıl, yeni hedef: bu yıl kariyerinde neyi başarmak istiyorsun? 🎯\n\nDört hedef var, hepsi ayrı bir oyun tarzı istiyor. Birini seç.\n\nA, B, C ya da D? Nedeniyle yorumlara yaz 👇\n\n#footballmanager #fm #fmtürkiye #sinyorselim #fmanket",
+    "youtubeTitle": "Bu yılki FM hedefin ne? 🎯 | Anket",
+    "x": "Yeni yıl, yeni hedef 🎯\n\nBu yıl kariyerinde neyi başarmak istiyorsun?\n\nA, B, C ya da D? Nedenini de yaz.\n\n#FM #FootballManager"
+  },
+  "data": {
+    "tag": "Anket",
+    "question": "Bu yılki FM hedefin ne?",
+    "intro": "Yeni yıl, yeni kariyer hedefi. Birini seç.",
+    "options": [
+      {
+        "label": "Alt ligden zirveye",
+        "nation": "",
+        "detail": "En alttan şampiyonluğa"
+      },
+      {
+        "label": "Avrupa kupası",
+        "nation": "",
+        "detail": "Kupayı kendin kaldır"
+      },
+      {
+        "label": "Altyapıdan 11",
+        "nation": "",
+        "detail": "Kendi gençlerinle oyna"
+      },
+      {
+        "label": "Tek kulüp",
+        "nation": "",
+        "detail": "10 sezon hiç ayrılma"
+      }
+    ],
+    "cta": "Cevabını yorumlara yaz"
+  },
+  "short": {
+    "teaser": "Dördü de ayrı bir oyun tarzı 👀",
+    "pickPrompt": "Seçimini aklında tut",
+    "outroTitle": "Senin hedefin hangisi?",
+    "outroLine": "A, B, C ya da D? Listede yoksa kendi hedefini yaz.",
+    "outroCta": "Harfini yaz 👇"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-26",
+  "template": "top-list",
+  "formats": [
+    "ig-portrait",
+    "x-landscape"
+  ],
+  "caption": {
+    "instagram": "FM27'de kariyere başlarken bu isimleri not al. 🇹🇷\n\nOyunun en yüksek potansiyelli 10 Türk genci, potansiyel yıldızına göre sıralı. Bazılarının potansiyeli her yeni kariyerde farklı belirlenir; yıldızlar oyunun verdiği aralığı gösteriyor.\n\nVeri: theFMU FM27 Wonderkids listesi.\n\nHangisini kadrona alırdın? Listede olmayan bir isim varsa yorumlara yaz.\n\n#footballmanager #fm27 #fmtürkiye #wonderkid",
+    "x": "FM27'nin en yüksek potansiyelli 10 Türk genci 🇹🇷\n\nPotansiyel yıldızına göre sıralı. Veri: theFMU FM27 Wonderkids listesi.\n\nHangisini kadrona alırdın?\n\n#FM27 #FootballManager"
+  },
+  "data": {
+    "tag": "Wonderkid",
+    "title": "FM27'nin Türk wonderkid'leri",
+    "subtitle": "Potansiyel yıldızına göre · Veri: theFMU",
+    "valueLabel": "Potansiyel",
+    "items": [
+      {
+        "name": "Arda Güler",
+        "nation": "tr",
+        "photo": "",
+        "detail": "Real Madrid · Ofansif orta saha · 21",
+        "value": "4,5★"
+      },
+      {
+        "name": "Can Uzun",
+        "nation": "tr",
+        "photo": "",
+        "detail": "Frankfurt · Ofansif orta saha · 20",
+        "value": "4★"
+      },
+      {
+        "name": "Kenan Yıldız",
+        "nation": "tr",
+        "photo": "",
+        "detail": "Juventus · Sol kanat · 21",
+        "value": "4★"
+      },
+      {
+        "name": "Adnan Efe Fettahoğlu",
+        "nation": "tr",
+        "photo": "",
+        "detail": "Fenerbahçe · Ofansif orta saha · 17",
+        "value": "3★"
+      },
+      {
+        "name": "Hasan Yakub İlçin",
+        "nation": "tr",
+        "photo": "",
+        "detail": "Antalyaspor · Orta saha · 17",
+        "value": "3★"
+      },
+      {
+        "name": "Mertcan Ayhan",
+        "nation": "tr",
+        "photo": "",
+        "detail": "Schalke 04 · Stoper · 19",
+        "value": "3★"
+      },
+      {
+        "name": "Onuralp Çevikkan",
+        "nation": "tr",
+        "photo": "",
+        "detail": "Trabzonspor · Kaleci · 20",
+        "value": "3★"
+      },
+      {
+        "name": "Yunus Emre Konak",
+        "nation": "tr",
+        "photo": "",
+        "detail": "Brentford · Defansif orta saha · 20",
+        "value": "3★"
+      },
+      {
+        "name": "Yusuf Akçiçek",
+        "nation": "tr",
+        "photo": "",
+        "detail": "Al Hilal · Stoper · 20",
+        "value": "3★"
+      },
+      {
+        "name": "Demir Ege Tıknaz",
+        "nation": "tr",
+        "photo": "",
+        "detail": "Braga · Defansif orta saha · 21",
+        "value": "3★"
+      }
+    ]
+  },
+  "short": {
+    "order": "countdown",
+    "teaser": "1 numarayı tahmin et 👀",
+    "pickPrompt": "Kariyerinde hangisini alırdın? Aklında tut",
+    "outroTitle": "Hangisini kadrona alırsın?",
+    "outroLine": "Listede olmayan bir Türk genç mi var? Adını yorumlara yaz.",
+    "outroCta": "1–10 arası numara ya da isim yaz 👇"
+  }
+}

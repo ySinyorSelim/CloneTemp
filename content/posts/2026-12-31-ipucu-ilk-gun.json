@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-31",
+  "template": "tip",
+  "formats": [
+    "ig-portrait",
+    "x-landscape"
+  ],
+  "caption": {
+    "instagram": "Yeni yıl, yeni kariyer: ilk gün ne yapıyorsun? 🗓️\n\nİlk maça çıkmadan önce bitirmen gereken 5 iş. Sırayı atlayan çoğu kariyer ekim ayında sıkıntıya giriyor.\n\nSen yeni kariyerde ilk iş olarak ne yaparsın? Yorumlara yaz 👇\n\n#footballmanager #fm #fmtürkiye #sinyorselim #fmipucu",
+    "youtubeTitle": "Kariyerin ilk günü 🗓️ | FM İpucu",
+    "x": "Yeni yıl, yeni kariyer 🗓️\n\nİlk maça çıkmadan önce bitirmen gereken 5 iş 👇\n\nSen yeni kariyerde ilk iş olarak ne yaparsın?\n\n#FM #FootballManager"
+  },
+  "data": {
+    "tag": "FM İpucu",
+    "title": "Kariyerin ilk günü",
+    "intro": "Yeni yıl, yeni kariyer. İlk maçtan önce bu 5 işi bitir.",
+    "steps": [
+      "Önce kadroyu ve raporları incele; elindekini tanımadan transfere girme.",
+      "Teknik ekibe bak: eksik antrenör ve scout kadrosunu tamamla.",
+      "Hazırlık maçlarını ayarla; kondisyon ve taktik uyumu orada gelir.",
+      "Taktiği kadrona göre kur, kadroyu taktiğe zorlama.",
+      "Yönetimin beklentisini oku; hedefi bilmeden bütçe harcama."
+    ]
+  },
+  "short": {
+    "teaser": "2. maddeyi çoğu kişi atlıyor 👀",
+    "pickPrompt": "Sen hangisiyle başlıyorsun? Aklında tut",
+    "outroTitle": "İlk işin ne oluyor?",
+    "outroLine": "Kadro mu, transfer mi, taktik mi? Yeni kariyerde ilk baktığın ekranı yaz.",
+    "outroCta": "Yorumlara yaz 👇"
+  }
+}

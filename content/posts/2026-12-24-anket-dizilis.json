@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-24",
+  "template": "poll",
+  "formats": ["ig-portrait", "x-landscape"],
+  "caption": {
+    "instagram": "Kariyerin ilk günü, taktik ekranı boş. İlk hangi dizilişi kurarsın? 🧠\n\nHer birinin kendine göre derdi ve keyfi var.\n\nSeçimini ve nedenini yorumlara yaz.\n\n#footballmanager #fm #fmtürkiye #fmtaktik",
+    "x": "Kariyerin ilk günü, taktik ekranı boş. İlk hangi dizilişi kurarsın? 🧠\n\nHangisi, neden?\n\n#FM #FootballManager"
+  },
+  "data": {
+    "tag": "Anket",
+    "question": "İlk kurduğun diziliş hangisi?",
+    "intro": "Yeni kariyer, boş taktik ekranı. Seçimini yap, nedenini yaz.",
+    "options": [
+      { "label": "4-2-3-1", "nation": "", "detail": "Dengeli, her kadroya uyar" },
+      { "label": "4-3-3", "nation": "", "detail": "Kanatlardan baskı" },
+      { "label": "3-5-2", "nation": "", "detail": "Çift forvet, dolu orta" },
+      { "label": "4-4-2", "nation": "", "detail": "Klasik, sade ve sağlam" }
+    ],
+    "cta": "Cevabını yorumlara yaz"
+  }
+}
