@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Önizleme: FM27 Sventola 3-4-3 (theFMU tasarımı)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sayfa: #e6e1c5; --kart: #f8f5ec; --kart-2: #f1eee0; --cizgi: #e0d9b8;
+    --yazi: #292b26; --soluk: #6d6f63; --kirmizi: #b9233f; --kirmizi-koyu: #9c1c34;
+    --gece: #12151f; --gece-2: #1b2030; --saha: #1f3d30; --saha-cizgi: #3f6a57;
+    --yesil: #1fa637; --sari: #d7a531;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--sayfa); color: var(--yazi);
+    font: 15px/1.7 Inter, system-ui, sans-serif; }
+  .kap { max-width: 1272px; margin: 0 auto; padding: 18px 16px 56px; }
+  .onizleme { background: #fff8dc; border: 1px solid #e3d28f; border-radius: 10px;
+    padding: 10px 14px; font-size: 14px; margin-bottom: 16px; }
+  .iz { font-weight: 600; font-size: 14px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+  .iz span.ok { color: var(--soluk); font-weight: 400; }
+
+  /* Üst bölüm */
+  .ust { display: grid; grid-template-columns: 1fr; border-radius: 10px; overflow: hidden; }
+  @media (min-width: 900px) { .ust { grid-template-columns: minmax(0, 1fr) 330px; } }
+  .ust__metin { background: linear-gradient(135deg, var(--gece) 0%, var(--gece-2) 100%); color: #fff;
+    padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 420px; }
+  .cipler { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .cip { border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 3px 12px;
+    font-size: 13px; font-weight: 600; }
+  h1 { font: 800 clamp(26px, 4.2vw, 38px)/1.15 Manrope, system-ui, sans-serif; margin: 0 0 12px; }
+  .ozet { font-size: 17px; line-height: 1.5; color: #d9dbe2; margin: 0 0 22px; max-width: 56ch; }
+  .eylem { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .dugme { display: inline-block; text-decoration: none; font-weight: 700; border-radius: 6px; padding: 12px 18px; }
+  .dugme--ana { background: var(--kirmizi); color: #fff; }
+  .dugme--cizgi { border: 1px solid rgba(255,255,255,.4); color: #fff; }
+  .yazar { font-size: 14px; color: #c5c8d1; }
+  .yazar b { color: #fff; }
+
+  .tahta { background: var(--saha); padding: 16px; color: #fff; }
+  .sec { display: grid; grid-template-columns: 1fr 1fr; background: rgba(0,0,0,.28);
+    border-radius: 8px; padding: 3px; font-size: 14px; font-weight: 600; text-align: center; }
+  .sec span { padding: 7px 6px; border-radius: 6px; }
+  .sec .acik { background: #fff; color: var(--yazi); }
+  .tahta svg { width: 100%; height: auto; display: block; margin: 14px 0 8px; }
+  .dizilis { text-align: center; font: 800 26px/1.1 Manrope, system-ui, sans-serif; letter-spacing: .04em; }
+  .dizilis small { display: block; font: 400 12px/1.6 Inter, system-ui, sans-serif; color: #bcd0c6; letter-spacing: 0; }
+
+  /* Karne şeridi */
+  .karne { display: grid; grid-template-columns: 1fr; background: var(--kart); border: 1px solid var(--cizgi);
+    border-radius: 10px; margin-top: 14px; }
+  @media (min-width: 760px) { .karne { grid-template-columns: repeat(3, 1fr); } }
+  .karne > div { padding: 16px 20px; border-top: 1px solid var(--cizgi); }
+  .karne > div:first-child { border-top: 0; }
+  @media (min-width: 760px) { .karne > div { border-top: 0; border-left: 1px solid var(--cizgi); }
+    .karne > div:first-child { border-left: 0; } }
+  .etk { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .sayi { font: 800 28px/1.2 Manrope, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .sayi small { font: 600 12px Inter, system-ui, sans-serif; color: var(--soluk); margin-right: 8px; }
+  .cubuk { display: flex; height: 7px; border-radius: 4px; overflow: hidden; margin: 6px 0; background: var(--cizgi); }
+  .cubuk i { display: block; } .cubuk .g { background: var(--yesil); } .cubuk .m { background: var(--kirmizi); }
+  .not { font-size: 13px; color: var(--soluk); }
+
+  /* İçerik */
+  .govde { display: grid; grid-template-columns: 1fr; background: var(--kart); border: 1px solid var(--cizgi);
+    border-radius: 10px; margin-top: 22px; overflow: hidden; }
+  @media (min-width: 900px) { .govde { grid-template-columns: minmax(0, 1fr) 380px; } }
+  .icerik { padding: 28px; font-size: 16px; }
+  .icerik h2 { font: 800 21px/1.3 Manrope, system-ui, sans-serif; margin: 30px 0 8px; }
+  .icerik h2:first-child { margin-top: 0; }
+  .icerik p { margin: 0 0 14px; max-width: 68ch; }
+  .alinti { border-left: 3px solid var(--kirmizi); padding: 2px 0 2px 16px; margin: 16px 0; }
+  .alinti p:last-child { margin-bottom: 0; }
+  .bekleyen { background: var(--kart-2); border: 1px dashed #cfc79f; border-radius: 8px;
+    padding: 12px 14px; font-size: 14px; color: var(--soluk); margin: 0 0 14px; }
+  .kaynak { background: var(--kart-2); border-radius: 10px; padding: 18px 20px; margin-top: 26px; font-size: 15px; }
+  .kaynak a { color: var(--kirmizi); font-weight: 600; overflow-wrap: anywhere; }
+  .yan { background: var(--kart-2); padding: 22px; border-top: 1px solid var(--cizgi); }
+  @media (min-width: 900px) { .yan { border-top: 0; border-left: 1px solid var(--cizgi); } }
+  .kutu { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 10px; padding: 16px; }
+  .kutu + .kutu { margin-top: 16px; }
+  .kutu h3 { font: 700 15px/1.3 Inter, system-ui, sans-serif; margin: 0 0 6px; }
+  .kutu dl { margin: 0; font-size: 13px; }
+  .kutu dl div { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-top: 1px solid var(--cizgi); }
+  .kutu dt { color: var(--soluk); } .kutu dd { margin: 0; font-weight: 700; text-align: right; }
+  .seo p { font-size: 13px; margin: 0 0 10px; overflow-wrap: anywhere; }
+  .seo .b { color: var(--kirmizi); font-weight: 700; font-size: 15px; }
+  .seo .e { color: var(--soluk); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="kap">
+
+  <div class="onizleme"><strong>Önizleme.</strong> Botun üreteceği konunun theFMU taktik sayfası düzenindeki hali. Sitede yayınlanmadı. Metin kaynaktaki bilgilerden baştan yazıldı; saha şemasını bot çizdi.</div>
+
+  <div class="iz">Ana Sayfa <span class="ok">›</span> İndirmeler <span class="ok">›</span> FM27 Taktikler <span class="ok">›</span> FM27 Sventola 3-4-3</div>
+
+  <section class="ust">
+    <div class="ust__metin">
+      <div class="cipler"><span class="cip">Sürüm 1.0.0</span><span class="cip">FM27 Taktikler</span><span class="cip">Kaynak: FM Scout</span></div>
+      <h1>FM27 Sventola 3-4-3: Milan ile Kasım'a Kadar 11 Galibiyet</h1>
+      <p class="ozet">İki vasat sezonun ardından Milan'ı ayağa kaldıran üç forvetli 3-4-3. Kasım ayına kadar 11 galibiyet, tek yenilgi PSG deplasmanında.</p>
+      <div class="eylem">
+        <a class="dugme dugme--ana" href="https://www.fmscout.com/a-lele-cazzani-343-sventola-fm27-tactic.html" rel="nofollow noopener">Taktiği kaynağından indir</a>
+        <a class="dugme dugme--cizgi" href="#">Test sonucu gir</a>
+      </div>
+      <div class="yazar">Taktiğin sahibi <b>CyberToni</b> · FM Scout, 28 Aralık 2026</div>
+    </div>
+
+    <div class="tahta">
+      <div class="sec"><span class="acik">Topa sahipken</span><span>Top rakipteyken</span></div>
+      <svg viewBox="0 0 300 400" role="img" aria-label="3-4-3 diziliş şeması">
+        <g fill="none" stroke="var(--saha-cizgi)" stroke-width="2">
+          <rect x="6" y="6" width="288" height="388" rx="6"/>
+          <line x1="6" y1="200" x2="294" y2="200"/>
+          <circle cx="150" cy="200" r="36"/>
+          <rect x="80" y="6" width="140" height="62"/><rect x="118" y="6" width="64" height="24"/>
+          <rect x="80" y="332" width="140" height="62"/><rect x="118" y="370" width="64" height="24"/>
+        </g>
+        <g font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="9" text-anchor="middle" fill="#fff">
+          <g fill="var(--kirmizi)" stroke="#e8768a" stroke-width="1.5">
+            <circle cx="70" cy="84" r="14"/><circle cx="150" cy="66" r="14"/><circle cx="230" cy="84" r="14"/>
+            <circle cx="34" cy="194" r="14"/><circle cx="114" cy="206" r="14"/><circle cx="186" cy="206" r="14"/><circle cx="266" cy="194" r="14"/>
+            <circle cx="82" cy="300" r="14"/><circle cx="150" cy="310" r="14"/><circle cx="218" cy="300" r="14"/>
+          </g>
+          <circle cx="150" cy="360" r="11" fill="var(--sari)" stroke="#f0cf7a" stroke-width="1.5"/>
+          <text x="70" y="87">F</text><text x="150" y="69">F</text><text x="230" y="87">F</text>
+          <text x="34" y="197">K</text><text x="114" y="209">MO</text><text x="186" y="209">MO</text><text x="266" y="197">K</text>
+          <text x="82" y="303">S</text><text x="150" y="313">S</text><text x="218" y="303">S</text>
+          <text x="150" y="363" fill="#3a2c05" font-size="8">KL</text>
+        </g>
+      </svg>
+      <div class="dizilis">3-4-3<small>Mevkiler gösteriliyor · roller dosyadan okununca eklenecek</small></div>
+    </div>
+  </section>
+
+  <section class="karne">
+    <div>
+      <div class="etk">Yazarın karnesi</div>
+      <div class="sayi">11<small>G</small>1<small>M</small></div>
+      <div class="cubuk"><i class="g" style="width:91.7%"></i><i class="m" style="width:8.3%"></i></div>
+      <div class="not">Sezon başından Kasım'a · Milan · beraberlik sayısı kaynakta yok</div>
+    </div>
+    <div>
+      <div class="etk">En farklı galibiyet</div>
+      <div class="sayi">8-0</div>
+      <div class="not">Shakhtar karşısında</div>
+    </div>
+    <div>
+      <div class="etk">Topluluk testi</div>
+      <div class="sayi">—</div>
+      <div class="not">Henüz test girilmedi · ilk sonucu sen ekle</div>
+    </div>
+  </section>
+
+  <section class="govde">
+    <article class="icerik">
+      <h2>Taktik hakkında</h2>
+      <p>Sventola, CyberToni'nin FM Scout'ta “Lele Cazzani 343 Sventola” adıyla paylaştığı bir 3-4-3. Yazar taktiği Milan kariyerinin üçüncü sezonunda devreye sokmuş ve takımın gidişatını kısa sürede değiştirmiş.</p>
+
+      <div class="alinti">
+        <p><strong>Sürüm notu:</strong> Taktik Kasım 2026'da, 27.2.0 güncellemesinden önce hazırlanmış. Yazar, güncel sürümde sonuçların farklı çıkabileceğini belirtiyor.</p>
+      </div>
+
+      <h2>Milan ile alınan sonuçlar</h2>
+      <p><strong>İlk sezon:</strong> Yazar oyunu yeni öğrenirken Milan Serie A'yı üçüncü bitirmiş ve bir kupada yarı final oynamış.</p>
+      <p><strong>İkinci sezon:</strong> Takım ligi son hafta yedinci sırada tamamlamış, yazarın koltuğu sallanmış. Yönetimle yapılan görüşmenin ardından göreve devam etmiş; ekibe yardımcı antrenör olarak Jaissle, teknik direktör olarak Maldini katılmış.</p>
+      <p><strong>3-4-3'e geçiş:</strong> Bu taktikle birlikte Milan Kasım ayına kadar 11 galibiyet almış. Tek yenilgi PSG'ye karşı 2-0, en farklı sonuç Shakhtar'a karşı 8-0.</p>
+
+      <h2>Dizilişin yapısı</h2>
+      <p>3-4-3'te kale önünde üç stoper, orta alanda iki merkez orta saha ile iki kanat oyuncusu, önde ise üç hücumcu yer alır. Genişliği tek başına sağlayan kanat oyuncuları hem hücuma çıkıp hem savunmaya döndüğü için bu mevkilerde dayanıklılığı ve hızı yüksek isimler gerekir.</p>
+
+      <h2>Topa sahipken</h2>
+      <p class="bekleyen">Kaynak konu rolleri ve takım talimatlarını yazıyla vermiyor. Bu bölüm taktik dosyasındaki roller ve talimatlar okunarak doldurulur.</p>
+
+      <h2>Top rakipteyken</h2>
+      <p class="bekleyen">Savunma dizilişi ve pres ayarları taktik dosyasından okunarak doldurulur.</p>
+
+      <div class="kaynak">
+        <strong>Kaynak ve indirme.</strong> Taktiğin sahibi CyberToni. Orijinal konu ve taktik dosyası FM Scout'ta:<br>
+        <a href="https://www.fmscout.com/a-lele-cazzani-343-sventola-fm27-tactic.html" rel="nofollow noopener">fmscout.com/a-lele-cazzani-343-sventola-fm27-tactic.html</a>
+      </div>
+    </article>
+
+    <aside class="yan">
+      <div class="kutu">
+        <h3>Dosya Bilgileri</h3>
+        <dl>
+          <div><dt>Kaynak</dt><dd>FM Scout</dd></div>
+          <div><dt>Taktiğin sahibi</dt><dd>CyberToni</dd></div>
+          <div><dt>Kaynakta yayın</dt><dd>28 Aralık 2026</dd></div>
+          <div><dt>Topa Sahipken Diziliş</dt><dd>3-4-3</dd></div>
+          <div><dt>Top Rakipteyken Diziliş</dt><dd>Dosyadan okunacak</dd></div>
+          <div><dt>Oynanan maç</dt><dd>—</dd></div>
+          <div><dt>Atılan gol</dt><dd>—</dd></div>
+          <div><dt>Galibiyet</dt><dd>11</dd></div>
+          <div><dt>Beraberlik</dt><dd>—</dd></div>
+          <div><dt>Yenilgi</dt><dd>1</dd></div>
+          <div><dt>FM Sürümü</dt><dd>FM27</dd></div>
+        </dl>
+      </div>
+      <div class="kutu seo">
+        <h3>SEO alanları</h3>
+        <p class="e">Arama başlığı</p>
+        <p class="b">FM27 Sventola 3-4-3 Taktiği: Milan ile 11 Galibiyet | theFMU</p>
+        <p class="e">Meta açıklama</p>
+        <p>FM27 için 3-4-3 taktiği Sventola: Milan ile Kasım'a kadar 11 galibiyet, Shakhtar'a 8-0. Diziliş, sonuçlar ve indirme linki.</p>
+        <p class="e">Etiketler</p>
+        <p>fm27 taktik, 3-4-3, milan taktiği, üç forvetli taktik</p>
+      </div>
+    </aside>
+  </section>
+</div>
+</body>
+</html>
